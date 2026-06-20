@@ -1,0 +1,142 @@
+[
+    {
+        "id": "mvcc_01",
+        "question": "In PostgreSQL MVCC, which condition makes a row visible to a transaction?",
+        "options": ["xmin is committed and < snapshot xmin, and (xmax = 0 or xmax not committed or xmax >= snapshot xmin)", "xmin is committed and xmax is also committed", "xmin is uncommitted and xmax = 0", "xmin > snapshot xmin and xmax = 0"],
+        "correct": "xmin is committed and < snapshot xmin, and (xmax = 0 or xmax not committed or xmax >= snapshot xmin)",
+        "explanation": "A row is visible if its creator (xmin) is committed before the snapshot and its deleter (xmax) is either 0 (not deleted) or not yet committed, or committed after the snapshot."
+    },
+    {
+        "id": "mvcc_02",
+        "question": "What isolation level is default in PostgreSQL?",
+        "options": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"],
+        "correct": "Read Committed",
+        "explanation": "PostgreSQL's default is Read Committed, where each statement sees a snapshot taken at the start of that statement."
+    },
+    {
+        "id": "mvcc_03",
+        "question": "What isolation level prevents write skew in PostgreSQL?",
+        "options": ["Read Committed", "Repeatable Read", "Serializable", "None"],
+        "correct": "Serializable",
+        "explanation": "PostgreSQL’s Serializable uses Serializable Snapshot Isolation (SSI), which detects write skew and aborts one conflicting transaction."
+    },
+    {
+        "id": "mvcc_04",
+        "question": "Which query shows currently blocked locks in PostgreSQL?",
+        "options": ["SELECT * FROM pg_locks WHERE NOT granted", "SELECT * FROM pg_stat_activity WHERE state = 'active'", "SELECT * FROM pg_locks WHERE granted = true", "SHOW LOCKS"],
+        "correct": "SELECT * FROM pg_locks WHERE NOT granted",
+        "explanation": "Locks that are not granted (waiting) are the blocked locks. Joining with pg_stat_activity shows which query is waiting."
+    },
+    {
+        "id": "mvcc_05",
+        "question": "In InnoDB, what mechanism prevents phantoms in REPEATABLE READ?",
+        "options": ["Snapshot isolation", "Gap locks", "Read‑only transactions", "Undo logs"],
+        "correct": "Gap locks",
+        "explanation": "InnoDB uses next‑key locks (record locks + gap locks) to prevent other transactions from inserting into the range read, thus avoiding phantoms."
+    },
+    {
+        "id": "mvcc_06",
+        "question": "What is a write skew anomaly?",
+        "options": ["Two transactions read the same data and update different rows based on that data, violating a constraint", "A transaction writes data before reading", "A deadlock between two writes", "A transaction writing to a table that is being read"],
+        "correct": "Two transactions read the same data and update different rows based on that data, violating a constraint",
+        "explanation": "Write skew occurs in snapshot isolation when concurrent transactions each make a decision based on a stale snapshot, leading to inconsistent outcomes."
+    },
+    {
+        "id": "mvcc_07",
+        "question": "How does PostgreSQL detect deadlocks?",
+        "options": ["It uses a timeout", "It runs a periodic lock graph search", "It relies on application retry logic", "It never detects deadlocks"],
+        "correct": "It runs a periodic lock graph search",
+        "explanation": "PostgreSQL’s deadlock detector runs every `deadlock_timeout` (default 1 second) and aborts one transaction if a cycle is found."
+    },
+    {
+        "id": "mvcc_08",
+        "question": "What is the effect of a long‑running `idle in transaction` on MVCC?",
+        "options": ["It causes deadlocks", "It prevents vacuum from cleaning dead tuples, leading to bloat", "It increases checkpoint frequency", "It speeds up commit"],
+        "correct": "It prevents vacuum from cleaning dead tuples, leading to bloat",
+        "explanation": "Vacuum cannot remove dead tuples that are still visible to any running transaction, including idle ones. This causes table bloat and performance degradation."
+    },
+    {
+        "id": "mvcc_09",
+        "question": "Which isolation level in InnoDB uses gap locks and has the highest concurrency?",
+        "options": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"],
+        "correct": "Repeatable Read",
+        "explanation": "InnoDB’s default, Repeatable Read, uses gap locks to prevent phantoms but still allows high concurrency; Serializable uses even stronger locks."
+    },
+    {
+        "id": "mvcc_10",
+        "question": "How can you explicitly lock a row for update in PostgreSQL?",
+        "options": ["SELECT * FROM table WHERE id = 1 FOR UPDATE", "LOCK TABLE table", "BEGIN; UPDATE table SET ...; COMMIT", "SELECT ... SHARE"],
+        "correct": "SELECT * FROM table WHERE id = 1 FOR UPDATE",
+        "explanation": "FOR UPDATE locks the selected rows (or entire table if no condition) against concurrent updates or deletions."
+    },
+    {
+        "id": "mvcc_11",
+        "question": "What does `pg_stat_activity.state = 'idle in transaction'` indicate?",
+        "options": ["The connection is waiting for a lock", "A transaction is open but idle – dangerous for vacuum", "The backend is performing a query", "The connection is idle with no transaction"],
+        "correct": "A transaction is open but idle – dangerous for vacuum",
+        "explanation": "The transaction has started (BEGIN) but not yet committed or rolled back. It holds a snapshot, preventing vacuum from cleaning dead tuples."
+    },
+    {
+        "id": "mvcc_12",
+        "question": "Which command terminates a blocking backend process?",
+        "options": ["pg_terminate_backend(pid)", "kill -9 pid", "DROP CONNECTION pid", "RELEASE BACKEND pid"],
+        "correct": "pg_terminate_backend(pid)",
+        "explanation": "pg_terminate_backend() safely terminates a backend process, rolling back its transaction and releasing locks."
+    },
+    {
+        "id": "mvcc_13",
+        "question": "What is a dirty read?",
+        "options": ["Reading uncommitted changes from another transaction", "Reading data that has been deleted", "Reading from a corrupted page", "Reading data that is being written to disk"],
+        "correct": "Reading uncommitted changes from another transaction",
+        "explanation": "Dirty reads are prevented by all isolation levels above Read Uncommitted. MVCC naturally avoids them by showing only committed versions."
+    },
+    {
+        "id": "mvcc_14",
+        "question": "In PostgreSQL, which isolation level prevents non‑repeatable reads?",
+        "options": ["Read Committed", "Repeatable Read", "Read Uncommitted", "None"],
+        "correct": "Repeatable Read",
+        "explanation": "Repeatable Read takes a snapshot at the first statement of the transaction, so subsequent reads see the same data even if other transactions update it."
+    },
+    {
+        "id": "mvcc_15",
+        "question": "What is the main disadvantage of gap locks in InnoDB?",
+        "options": ["They reduce concurrency and can cause deadlocks", "They disable indexing", "They increase WAL size", "They prevent foreign key constraints"],
+        "correct": "They reduce concurrency and can cause deadlocks",
+        "explanation": "Gap locks block inserts into gaps, which can cause deadlocks under high concurrency. Using Read Committed eliminates gap locks."
+    },
+    {
+        "id": "mvcc_16",
+        "question": "How does PostgreSQL handle transaction ID wraparound?",
+        "options": ["It freezes old tuples by setting xmin to a special FrozenTransactionId", "It resets all transaction IDs to zero", "It crashes the database", "It archives old logs"],
+        "correct": "It freezes old tuples by setting xmin to a special FrozenTransactionId",
+        "explanation": "PostgreSQL marks very old tuples as frozen so they are always considered visible, preventing them from being seen as future due to wraparound."
+    },
+    {
+        "id": "mvcc_17",
+        "question": "Which query shows the number of dead tuples in a PostgreSQL table?",
+        "options": ["SELECT n_dead_tup FROM pg_stat_user_tables", "SELECT dead_tuples FROM pg_stat_database", "SELECT * FROM pg_locks", "SELECT pg_stat_get_dead_tuples()"],
+        "correct": "SELECT n_dead_tup FROM pg_stat_user_tables",
+        "explanation": "n_dead_tup is the number of dead (deleted/obsolete) tuples in the table, which indicates how much vacuum needs to clean."
+    },
+    {
+        "id": "mvcc_18",
+        "question": "What is the default deadlock timeout in PostgreSQL?",
+        "options": ["1 second", "1 millisecond", "1 minute", "10 seconds"],
+        "correct": "1 second",
+        "explanation": "deadlock_timeout (default 1s) is the time a transaction will wait for a lock before the deadlock detector is run (if it might be a cycle)."
+    },
+    {
+        "id": "mvcc_19",
+        "question": "Which isolation level should you use to achieve absolute correctness in a financial transaction?",
+        "options": ["Read Committed", "Repeatable Read", "Serializable", "Read Uncommitted"],
+        "correct": "Serializable",
+        "explanation": "Serializable is the strictest isolation level, guaranteeing that concurrent transactions behave as if executed serially, preventing all anomalies."
+    },
+    {
+        "id": "mvcc_20",
+        "question": "What is a phantom read?",
+        "options": ["A new row appears within a transaction that matches a previous search condition", "Reading a row that was deleted", "Reading a row that hasn’t been inserted yet", "Reading from a corrupted index"],
+        "correct": "A new row appears within a transaction that matches a previous search condition",
+        "explanation": "Phantom reads occur when another transaction inserts rows that satisfy the WHERE clause of a query executed earlier in the same transaction."
+    }
+]

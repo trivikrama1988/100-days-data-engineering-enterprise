@@ -1,0 +1,142 @@
+[
+    {
+        "id": "se_01",
+        "question": "In PostgreSQL (heap‑organised), what does a secondary index store?",
+        "options": ["The physical row pointer (block number + offset)", "The primary key value", "The entire row data", "A hash of the row"],
+        "correct": "The physical row pointer (block number + offset)",
+        "explanation": "PostgreSQL indexes store (key, ctid) where ctid points directly to the heap page and slot, allowing fast retrieval but requiring an extra heap fetch."
+    },
+    {
+        "id": "se_02",
+        "question": "What happens in InnoDB when you update a row and the primary key does NOT change?",
+        "options": ["Only the clustered index leaf page is updated", "All secondary indexes are updated because they store the primary key", "No write occurs because the row is immutable", "The row is moved to a new page"],
+        "correct": "Only the clustered index leaf page is updated",
+        "explanation": "InnoDB secondary indexes store the primary key value. If the primary key is unchanged, the secondary index entries remain valid even if the row moves; only the clustered index leaf page changes."
+    },
+    {
+        "id": "se_03",
+        "question": "What condition allows PostgreSQL to perform a Heap‑Only Tuple (HOT) update?",
+        "options": ["The update changes at least one indexed column", "The update does not change any indexed column and there is free space in the same page", "The table has no secondary indexes", "The autovacuum process is disabled"],
+        "correct": "The update does not change any indexed column and there is free space in the same page",
+        "explanation": "HOT updates avoid touching any index by leaving the old tuple in place and adding a new tuple in the same page, only updating the heap."
+    },
+    {
+        "id": "se_04",
+        "question": "Which storage engine layout typically suffers more from random UUID primary keys?",
+        "options": ["PostgreSQL heap", "InnoDB clustered", "Both equally", "Neither"],
+        "correct": "InnoDB clustered",
+        "explanation": "Clustered indexes store rows in primary key order. Random UUIDs cause frequent page splits and fragmentation, while heaps append rows sequentially regardless of key value."
+    },
+    {
+        "id": "se_05",
+        "question": "What does `pg_stat_user_tables.n_tup_hot_upd` represent?",
+        "options": ["Number of HOT updates that succeeded", "Number of updates that changed indexed columns", "Number of row locks acquired", "Number of vacuum passes"],
+        "correct": "Number of HOT updates that succeeded",
+        "explanation": "A high HOT ratio indicates efficient updates that avoid index writes. Low HOT ratio suggests frequent updates to indexed columns or lack of free space."
+    },
+    {
+        "id": "se_06",
+        "question": "What is the main disadvantage of a clustered index (InnoDB)?",
+        "options": ["Slow primary key lookups", "Secondary indexes store the primary key value, increasing storage", "No support for foreign keys", "Cannot have more than one index per table"],
+        "correct": "Secondary indexes store the primary key value, increasing storage",
+        "explanation": "Each secondary index entry includes the full primary key. For wide primary keys (e.g., UUID), this can cause significant space blow‑up."
+    },
+    {
+        "id": "se_07",
+        "question": "How can you force PostgreSQL to reorder a table physically to match an index?",
+        "options": ["CLUSTER table_name USING index_name", "REINDEX TABLE table_name", "VACUUM FULL table_name", "ANALYZE table_name"],
+        "correct": "CLUSTER table_name USING index_name",
+        "explanation": "CLUSTER rewrites the table in index order, improving range scan locality. However, it locks the table and must be re‑applied periodically."
+    },
+    {
+        "id": "se_08",
+        "question": "In InnoDB, what happens if you define no explicit PRIMARY KEY?",
+        "options": ["The table becomes heap‑organised", "InnoDB creates a hidden 6‑byte row ID column as the clustered key", "The table rejects INSERT statements", "The first UNIQUE index becomes the clustered key"],
+        "correct": "InnoDB creates a hidden 6‑byte row ID column as the clustered key",
+        "explanation": "If no primary key is defined, InnoDB uses the first UNIQUE NOT NULL index; failing that, it adds a hidden monotonically increasing row ID."
+    },
+    {
+        "id": "se_09",
+        "question": "Which query shows index‑only scans with heap fetches in PostgreSQL?",
+        "options": ["EXPLAIN (ANALYZE, BUFFERS)", "EXPLAIN (COSTS, VERBOSE)", "EXPLAIN (FORMAT JSON)", "EXPLAIN (TIMING OFF)"],
+        "correct": "EXPLAIN (ANALYZE, BUFFERS)",
+        "explanation": "The BUFFERS option shows 'Heap Fetches' for index‑only scans – non‑zero indicates visibility map is out of date, requiring VACUUM."
+    },
+    {
+        "id": "se_10",
+        "question": "What is the purpose of the fillfactor storage parameter?",
+        "options": ["To reserve free space in each page for future updates", "To compress the table", "To set the number of rows per page", "To enable encryption"],
+        "correct": "To reserve free space in each page for future updates",
+        "explanation": "Fillfactor (default 100) leaves empty space in pages to accommodate HOT updates without forcing page splits. Lower values reduce update overhead at the cost of more disk usage."
+    },
+    {
+        "id": "se_11",
+        "question": "Which SQL command rebuilds an InnoDB table to reclaim space from fragmentation?",
+        "options": ["OPTIMIZE TABLE", "REBUILD TABLE", "VACUUM FULL", "ALTER TABLE ... ENGINE=InnoDB"],
+        "correct": "OPTIMIZE TABLE",
+        "explanation": "OPTIMIZE TABLE recreates the table, defragmenting data and indexes. In InnoDB, it also resets auto‑increment counters."
+    },
+    {
+        "id": "se_12",
+        "question": "How does a heap table (PostgreSQL) access a row after a secondary index lookup?",
+        "options": ["Directly from the index leaf", "By following the ctid to the heap page", "By scanning the entire heap", "By using the visibility map"],
+        "correct": "By following the ctid to the heap page",
+        "explanation": "The index stores (key, ctid). The ctid is a physical pointer (block, offset). A heap fetch is then performed – this is random I/O if the heap is not cached."
+    },
+    {
+        "id": "se_13",
+        "question": "Which storage engine uses a 'clustering key' as the physical row identifier?",
+        "options": ["PostgreSQL", "InnoDB", "SQL Server (with clustered index)", "Oracle"],
+        "correct": "SQL Server (with clustered index)",
+        "explanation": "SQL Server non‑clustered indexes store the clustering key (the primary key value if a clustered index exists). Without a clustered index, the table is a heap."
+    },
+    {
+        "id": "se_14",
+        "question": "What is a common symptom of table bloat in PostgreSQL?",
+        "options": ["Table size grows but live row count stays same", "SELECT queries become faster", "Checkpoint interval decreases", "WAL size shrinks"],
+        "correct": "Table size grows but live row count stays same",
+        "explanation": "Bloat occurs when dead tuples accumulate. The table file expands because old tuple versions are not removed by vacuum."
+    },
+    {
+        "id": "se_15",
+        "question": "How can you check whether an index‑only scan is being used in PostgreSQL?",
+        "options": ["Look for 'Index Only Scan' in EXPLAIN", "Check pg_stat_user_indexes.idx_scan", "Run VACUUM VERBOSE", "Examine pg_class.relpages"],
+        "correct": "Look for 'Index Only Scan' in EXPLAIN",
+        "explanation": "EXPLAIN will show 'Index Only Scan' if the query can be satisfied entirely from the index without heap fetches."
+    },
+    {
+        "id": "se_16",
+        "question": "What does the InnoDB `innodb_fill_factor` parameter control?",
+        "options": ["Free space in B‑Tree index pages", "Percentage of buffer pool for caching", "Redo log size", "Number of concurrent threads"],
+        "correct": "Free space in B‑Tree index pages",
+        "explanation": "InnoDB's `innodb_fill_factor` (default 100) determines how full index pages are when built – lower values leave space for future inserts, reducing page splits."
+    },
+    {
+        "id": "se_17",
+        "question": "Why is a sequential primary key (e.g., auto‑increment) preferred for InnoDB?",
+        "options": ["It eliminates the need for secondary indexes", "It avoids page splits and maintains leaf page order", "It reduces the size of the primary key index", "It disables MVCC"],
+        "correct": "It avoids page splits and maintains leaf page order",
+        "explanation": "New rows are appended to the end of the clustered index, minimising page splits and keeping the B‑Tree balanced. Random keys cause fragmentation."
+    },
+    {
+        "id": "se_18",
+        "question": "Which of the following is NOT a characteristic of a heap‑organised table?",
+        "options": ["Rows are stored in no particular order", "Secondary indexes store physical row pointers", "Index‑only scans are always possible", "HOT updates can avoid index writes"],
+        "correct": "Index‑only scans are always possible",
+        "explanation": "Heap tables require heap fetches unless the visibility map marks the page as all-visible. Index‑only scans are not automatic."
+    },
+    {
+        "id": "se_19",
+        "question": "What command shows the size of a specific index in PostgreSQL?",
+        "options": ["SELECT pg_size_pretty(pg_indexes_size('idx_name'))", "SELECT pg_relation_size('idx_name')", "\\di+", "Both A and B"],
+        "correct": "Both A and B",
+        "explanation": "Both `pg_indexes_size()` and `pg_relation_size()` can return index size. `pg_indexes_size` is more direct for a named index."
+    },
+    {
+        "id": "se_20",
+        "question": "Which storage engine design is more suited for write‑heavy workloads with infrequent reads?",
+        "options": ["Clustered index (InnoDB)", "Heap (PostgreSQL) with high fillfactor", "Heap with low fillfactor", "Clustered with random primary key"],
+        "correct": "Heap (PostgreSQL) with high fillfactor",
+        "explanation": "Heap tables have less write amplification for updates that don’t touch indexed columns. High fillfactor reserves space for HOT updates."
+    }
+]

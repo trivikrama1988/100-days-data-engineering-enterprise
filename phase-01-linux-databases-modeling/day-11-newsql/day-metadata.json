@@ -1,0 +1,10 @@
+{
+    "title": "day-03-networking",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "networking",
+        "tcp"
+    ]
+}

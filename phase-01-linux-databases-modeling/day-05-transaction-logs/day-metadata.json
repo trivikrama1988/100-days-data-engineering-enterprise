@@ -1,0 +1,29 @@
+{
+    "title": "Transaction Logs & Crash Recovery – WAL, Redo, Undo",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "wal",
+        "redo-log",
+        "crash-recovery",
+        "checkpoint",
+        "durability"
+    ],
+    "prerequisites": [
+        "day-01-linux",
+        "day-04-storage-engines",
+        "basic-transactions"
+    ],
+    "learning_objectives": [
+        "Explain the WAL protocol: 'log before data'",
+        "Interpret LSN (Log Sequence Number) and checkpoint position",
+        "Differentiate between redo and undo logs across PostgreSQL, InnoDB, Oracle",
+        "Simulate a crash and observe recovery process",
+        "Measure fsync latency and tune synchronous_commit",
+        "Configure group commit for high throughput",
+        "Diagnose log full scenarios due to replication lag or long transactions",
+        "Calculate required redo log size based on write throughput"
+    ],
+    "last_updated": "2026-05-31T10:00:00Z"
+}

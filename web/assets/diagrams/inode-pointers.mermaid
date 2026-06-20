@@ -1,0 +1,16 @@
+graph TD
+    Inode[Inode] --> D0[Direct Pointer 0<br/>4KB data block]
+    Inode --> D1[Direct Pointer 1<br/>4KB data block]
+    Inode --> D2[...]
+    Inode --> D11[Direct Pointer 11<br/>4KB data block]
+    Inode --> SI[Singly Indirect Pointer]
+    SI --> IB[Indirect Block<br/>512 pointers]
+    IB --> DB0[Data Block]
+    IB --> DB1[Data Block]
+    Inode --> DI[Doubly Indirect Pointer]
+    DI --> IB2[Indirect Block]
+    IB2 --> IB3[Indirect Block]
+    IB3 --> DB2[Data Block]
+    style Inode fill:#ffcc80,stroke:#e65100
+    style SI fill:#90caf9,stroke:#1565c0
+    style DI fill:#ef9a9a,stroke:#c62828

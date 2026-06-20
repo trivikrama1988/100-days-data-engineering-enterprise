@@ -1,0 +1,30 @@
+{
+    "title": "Linux Kernel, Filesystems, and Storage Physics",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "linux",
+        "kernel",
+        "storage-engine",
+        "io-physics",
+        "performance-engineering"
+    ],
+    "prerequisites": [
+        "unix-basics",
+        "c-foundations",
+        "basic-python"
+    ],
+    "learning_objectives": [
+        "Explain syscall overhead and context switch cost (1000-1500 ns)",
+        "Diagnose I/O bottlenecks using iostat, strace, and perf",
+        "Describe inode limits and the small file problem in HDFS",
+        "Compare direct I/O vs buffered I/O trade-offs",
+        "Identify write amplification in LSM and B-tree engines",
+        "Use io_uring to reduce syscall overhead",
+        "Apply cgroup v2 I/O limits in multi-tenant environments",
+        "Interpret NUMA topology and bind processes",
+        "Tune dirty page writeback to avoid I/O cliff"
+    ],
+    "last_updated": "2026-05-24T21:45:00Z"
+}

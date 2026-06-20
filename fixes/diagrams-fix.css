@@ -1,0 +1,129 @@
+/* ==========================================================================
+   PATCH 2 — Diagram Styling & Asset Presentation
+   Problem: Images/SVGs have inconsistent borders; Mermaid diagrams are
+   rendered without padding; HTML comment text bleeds through as visible text.
+   ========================================================================== */
+
+/* ── 1. Suppress leaked HTML comment text ────────────────────────────────── */
+/* markdown-it with html:false converts <!-- --> to text nodes.
+   The build.js fix (in build-fix.js) strips them at render time.
+   This CSS rule is the browser-side safety net: any element whose
+   text content begins with `<!--` is a <p> wrapping the comment text.
+   We can't select by text content in CSS, so we hide the specific
+   patterns the build emits via the data-comment attribute added by
+   the JS post-processor below. This rule also hides Mermaid source hints. */
+[data-is-comment],
+.comment-node {
+  display: none !important;
+}
+
+/* ── 2. Unified image container ──────────────────────────────────────────── */
+.content-body img,
+.tab-content img,
+.markdown-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  /* Soft depth without heavy shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  /* Prevent layout shift during load */
+  background: var(--bg-secondary);
+}
+
+/* ── 3. Mermaid diagram container ────────────────────────────────────────── */
+pre.mermaid,
+.mermaid {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  padding: 1.5rem !important;
+  margin: 1.5rem auto !important;
+  overflow: auto;
+  text-align: center;
+  /* Cap width so large diagrams don't stretch the layout */
+  max-width: 900px;
+}
+
+/* Mermaid injects an SVG — ensure it is centered and bounded */
+.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* ── 4. SVG assets (e.g., architecture diagrams) ─────────────────────────── */
+.content-body svg:not(.mermaid svg),
+.tab-content svg:not(.mermaid svg) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── 5. Diagram caption (if a <p> immediately follows an img) ────────────── */
+.content-body img + p em,
+.tab-content img + p em {
+  display: block;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: -0.75rem;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+/* ── 6. Architecture card wrapper — used in architecture.md ─────────────── */
+/* Wrap diagrams in a `.diagram-card` div in your markdown for premium look */
+.diagram-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04), 0 0 0 1px var(--border-subtle) inset;
+}
+
+.diagram-card img,
+.diagram-card svg,
+.diagram-card .mermaid {
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.diagram-card figcaption {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+/* ── 7. Dark-mode diagram inversion ──────────────────────────────────────── */
+/* Mermaid renders with a white SVG background in neutral theme.
+   This filter darkens it in dark/amoled mode without re-rendering. */
+[data-theme="dark"] .mermaid svg,
+[data-theme="amoled"] .mermaid svg {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+[data-theme="high-contrast"] .mermaid svg {
+  filter: invert(0.85) hue-rotate(180deg) contrast(1.2);
+}
+
+/* ── 8. Responsive overflow for wide tables & diagrams ───────────────────── */
+.content-body .overflow-wrap,
+.tab-content .overflow-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+}

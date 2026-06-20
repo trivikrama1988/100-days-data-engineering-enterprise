@@ -1,0 +1,142 @@
+[
+    {
+        "id": "opt_01",
+        "question": "What does a nested loop join cost depend on?",
+        "options": ["Number of outer rows × inner access cost", "Sum of both table sizes", "Maximum of both table sizes", "Outer table size only"],
+        "correct": "Number of outer rows × inner access cost",
+        "explanation": "Nested loop loops over the outer relation and, for each row, probes the inner relation. It is efficient when the outer is small and the inner has an index."
+    },
+    {
+        "id": "opt_02",
+        "question": "What is the recommended `random_page_cost` setting for NVMe SSDs?",
+        "options": ["4.0 (default)", "1.1", "10.0", "0.5"],
+        "correct": "1.1",
+        "explanation": "For fast SSDs, random I/O is almost as fast as sequential, so set random_page_cost close to seq_page_cost (1.0). A value of 1.1 encourages index scans."
+    },
+    {
+        "id": "opt_03",
+        "question": "Which column in `pg_stats` shows the correlation between physical and logical order?",
+        "options": ["correlation", "n_distinct", "most_common_vals", "histogram_bounds"],
+        "correct": "correlation",
+        "explanation": "Correlation near 1 or -1 means the index order matches physical order, making index scans very efficient. Near 0 means random heap fetches."
+    },
+    {
+        "id": "opt_04",
+        "question": "What does `EXPLAIN ANALYZE` reveal that plain `EXPLAIN` does not?",
+        "options": ["Actual row counts and timings", "Cost estimates only", "Index names", "Table sizes"],
+        "correct": "Actual row counts and timings",
+        "explanation": "EXPLAIN ANALYZE executes the query and shows actual row counts, actual time per node, and buffer hits/reads, allowing comparison with estimates."
+    },
+    {
+        "id": "opt_05",
+        "question": "Why might the optimizer choose a hash join over a merge join?",
+        "options": ["One input is much smaller than the other", "Both inputs are already sorted", "There are no indexes", "The query has a GROUP BY"],
+        "correct": "One input is much smaller than the other",
+        "explanation": "Hash join builds a hash table on the smaller input, then probes with the larger one. It is very efficient for equijoins when one side fits in memory."
+    },
+    {
+        "id": "opt_06",
+        "question": "What does `pg_stat_statements` help you monitor?",
+        "options": ["Query plan changes and performance regression", "Table bloat", "Index fragmentation", "Transaction log size"],
+        "correct": "Query plan changes and performance regression",
+        "explanation": "It tracks execution statistics (calls, total time, rows) per query, and with queryid it can detect when a plan changes and becomes slower."
+    },
+    {
+        "id": "opt_07",
+        "question": "Which command updates table statistics in PostgreSQL?",
+        "options": ["ANALYZE", "VACUUM", "REINDEX", "CLUSTER"],
+        "correct": "ANALYZE",
+        "explanation": "ANALYZE gathers statistics about the distribution of data in tables, which the optimizer uses to estimate row counts and join costs."
+    },
+    {
+        "id": "opt_08",
+        "question": "What is a common symptom of stale statistics?",
+        "options": ["The optimizer chooses a nested loop on a large table", "The query runs faster than expected", "The WAL grows quickly", "Deadlocks become frequent"],
+        "correct": "The optimizer chooses a nested loop on a large table",
+        "explanation": "If the optimizer underestimates the number of rows from a filter, it may choose a nested loop that performs millions of probes, causing a slow query."
+    },
+    {
+        "id": "opt_09",
+        "question": "How can you force PostgreSQL to ignore sequential scans?",
+        "options": ["SET enable_seqscan = OFF", "SET random_page_cost = 1.1", "CREATE INDEX CONCURRENTLY", "ANALYZE"],
+        "correct": "SET enable_seqscan = OFF",
+        "explanation": "Disabling seqscan forces the optimizer to consider only index scans. Useful for testing but not for production, as it can backfire."
+    },
+    {
+        "id": "opt_10",
+        "question": "What does the `BUFFERS` option in `EXPLAIN (ANALYZE, BUFFERS)` show?",
+        "options": ["Number of buffer hits (cache) and reads (disk) per node", "WAL usage", "Lock wait times", "CPU utilization"],
+        "correct": "Number of buffer hits (cache) and reads (disk) per node",
+        "explanation": "It shows how many 8KB buffers were read from disk vs found in shared buffers, helping identify I/O bottlenecks."
+    },
+    {
+        "id": "opt_11",
+        "question": "Which parameter increases the number of distinct values sampled for a column?",
+        "options": ["default_statistics_target", "shared_buffers", "work_mem", "effective_cache_size"],
+        "correct": "default_statistics_target",
+        "explanation": "Increasing this (up to 1000 or more) makes ANALYZE sample more rows, improving estimates for highly skewed columns."
+    },
+    {
+        "id": "opt_12",
+        "question": "What join strategy requires both inputs to be sorted?",
+        "options": ["Hash Join", "Merge Join", "Nested Loop", "Index Join"],
+        "correct": "Merge Join",
+        "explanation": "Merge join reads two sorted inputs in parallel and merges them. It is efficient when both sides are already sorted (e.g., by an index)."
+    },
+    {
+        "id": "opt_13",
+        "question": "How can you see the execution plan without actually running the query?",
+        "options": ["EXPLAIN (without ANALYZE)", "EXPLAIN ANALYZE", "PREPARE", "PLAN"],
+        "correct": "EXPLAIN (without ANALYZE)",
+        "explanation": "Plain EXPLAIN shows the plan the optimizer would use, but without actual execution. It uses estimated row counts."
+    },
+    {
+        "id": "opt_14",
+        "question": "What does a high variance (`stddev_exec_time`) in `pg_stat_statements` indicate?",
+        "options": ["The query plan might be changing", "The table is bloated", "The index is fragmented", "The WAL is full"],
+        "correct": "The query plan might be changing",
+        "explanation": "High variability suggests that the optimizer sometimes picks a good plan and sometimes a bad one, often due to parameter sniffing or statistics changes."
+    },
+    {
+        "id": "opt_15",
+        "question": "Which extension allows you to force a specific join order in PostgreSQL?",
+        "options": ["pg_hint_plan", "pg_stat_statements", "auto_explain", "pg_plan_advice"],
+        "correct": "pg_hint_plan",
+        "explanation": "pg_hint_plan lets you embed hints in comments (e.g., `/*+ HashJoin(a b) */`) to override the optimizer's choices."
+    },
+    {
+        "id": "opt_16",
+        "question": "What is the impact of a very high `random_page_cost` on an SSD?",
+        "options": ["Index scans become less likely, causing seq scans", "Hash joins become faster", "Merge joins are preferred", "No effect"],
+        "correct": "Index scans become less likely, causing seq scans",
+        "explanation": "If random I/O is over‑costed, the optimizer will prefer sequential scans even when an index would be much faster."
+    },
+    {
+        "id": "opt_17",
+        "question": "What does `Most Common Values (MCV)` in `pg_stats` help the optimizer with?",
+        "options": ["Estimating selectivity of equality conditions on skewed columns", "Choosing join order", "Deciding buffer cache size", "Determining WAL retention"],
+        "correct": "Estimating selectivity of equality conditions on skewed columns",
+        "explanation": "MCVs list the most frequent values and their frequencies, allowing accurate row estimates for `WHERE col = 'common_value'`."
+    },
+    {
+        "id": "opt_18",
+        "question": "What does `auto_explain` do?",
+        "options": ["Logs execution plans of slow queries automatically", "Creates indexes automatically", "Tunes statistics automatically", "Partitions tables automatically"],
+        "correct": "Logs execution plans of slow queries automatically",
+        "explanation": "auto_explain is a PostgreSQL module that logs EXPLAIN output for queries exceeding a duration threshold, great for production debugging."
+    },
+    {
+        "id": "opt_19",
+        "question": "What is the purpose of `pg_hint_plan`?",
+        "options": ["Force specific join algorithms or index usage", "Automatically rewrite queries", "Create materialized views", "Optimize WAL settings"],
+        "correct": "Force specific join algorithms or index usage",
+        "explanation": "It allows overriding the optimizer with manual hints (e.g., `/*+ SeqScan(a) */`) to fix plan regressions without changing application code."
+    },
+    {
+        "id": "opt_20",
+        "question": "How can you see the actual number of heap fetches during an index‑only scan?",
+        "options": ["EXPLAIN (ANALYZE, BUFFERS)", "EXPLAIN (VERBOSE)", "EXPLAIN (COSTS)", "SHOW INDEX CACHE"],
+        "correct": "EXPLAIN (ANALYZE, BUFFERS)",
+        "explanation": "The BUFFERS output includes 'Heap Fetches' – if non‑zero, the visibility map was not used, so a VACUUM is needed."
+    }
+]

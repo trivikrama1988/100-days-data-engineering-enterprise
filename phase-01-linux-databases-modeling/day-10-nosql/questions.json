@@ -1,0 +1,142 @@
+[
+  {
+    "id": "net_01",
+    "question": "What is the primary physical constraint on network latency between two global regions?",
+    "options": ["The bandwidth capacity of the cable.", "The speed of light traveling through fiber optic glass.", "The size of the MTU packet.", "The CPU speed of the routers."],
+    "correct": "The speed of light traveling through fiber optic glass.",
+    "explanation": "Latency is bounded by physics. Light in fiber optic glass travels ~30% slower than in a vacuum, establishing an absolute minimum round-trip time."
+  },
+  {
+    "id": "net_02",
+    "question": "Why is running a new database connection inside a loop a critical anti-pattern?",
+    "options": ["It causes an MTU mismatch.", "It forces the OS to perform a 3-way TCP handshake (SYN, SYN-ACK, ACK) for every single row.", "It triggers a UDP packet flood.", "It bypasses the load balancer."],
+    "correct": "It forces the OS to perform a 3-way TCP handshake (SYN, SYN-ACK, ACK) for every single row.",
+    "explanation": "Creating a TCP socket requires 3 back-and-forth network trips before data is even sent. Connection Pooling keeps a single socket alive to eliminate this tax."
+  },
+  {
+    "id": "net_03",
+    "question": "Which load balancer operates strictly on IPs and Ports (TCP/UDP) and is highly recommended for massive database throughput?",
+    "options": ["Layer 7 (Application)", "Layer 4 (Transport)", "Layer 2 (Data Link)", "Reverse Proxy"],
+    "correct": "Layer 4 (Transport)",
+    "explanation": "L4 Load balancers route traffic blindly based on IP/Port without decrypting or inspecting the payload, making them blisteringly fast for DB traffic."
+  },
+  {
+    "id": "net_04",
+    "question": "You execute a query returning 10GB of data, but it hangs midway. Tiny queries work perfectly. What is the likely cause?",
+    "options": ["The port is in TIME_WAIT.", "DNS resolution failed.", "An MTU (Maximum Transmission Unit) mismatch is causing large packets to be dropped.", "The physical CPU cache is overflowing."],
+    "correct": "An MTU (Maximum Transmission Unit) mismatch is causing large packets to be dropped.",
+    "explanation": "If small packets succeed but large streams hang, an intermediate router likely has a smaller MTU (e.g., 1400 instead of 1500) and is dropping large packets."
+  },
+  {
+    "id": "net_05",
+    "question": "What happens if a Spark Worker in AWS AZ-A joins data from a Node in AWS AZ-B?",
+    "options": ["It is free because they are in the same region.", "The query fails due to VPC isolation.", "You incur heavy cross-AZ data transfer costs per Gigabyte.", "The data is copied to S3 first."],
+    "correct": "You incur heavy cross-AZ data transfer costs per Gigabyte.",
+    "explanation": "While cross-AZ communication is fast, cloud providers charge heavily for data crossing availability zones. Petabyte joins across AZs will result in massive bills."
+  },
+  {
+    "id": "net_06",
+    "question": "How does Asynchronous I/O (like `aiohttp`) overcome the physical speed-of-light penalty?",
+    "options": ["It compresses TCP headers.", "It multiplexes multiple requests onto the wire concurrently, paying the latency penalty once.", "It uses UDP.", "It increases bandwidth."],
+    "correct": "It multiplexes multiple requests onto the wire concurrently, paying the latency penalty once.",
+    "explanation": "By firing 100 requests onto the wire simultaneously without waiting for a response, you only wait the 200ms latency penalty once for the whole batch."
+  },
+  {
+    "id": "net_07",
+    "question": "What is Ephemeral Port Exhaustion?",
+    "options": ["Running out of physical ethernet ports.", "Exhausting the ~28,000 available outbound TCP ports because connections are opening and closing too rapidly.", "Blocking port 80 and 443.", "Running out of listening ports for a web server."],
+    "correct": "Exhausting the ~28,000 available outbound TCP ports because connections are opening and closing too rapidly.",
+    "explanation": "When connections close, they enter a TIME_WAIT state for 60 seconds. High-frequency API calls can consume all available outbound ports, crashing the app."
+  },
+  {
+    "id": "net_08",
+    "question": "What is the primary difference between TCP and UDP?",
+    "options": ["UDP is encrypted; TCP is not.", "TCP guarantees ordered delivery and error checking; UDP is a fire-and-forget protocol with no guarantees.", "TCP is faster than UDP.", "UDP is only used for local networks."],
+    "correct": "TCP guarantees ordered delivery and error checking; UDP is a fire-and-forget protocol with no guarantees.",
+    "explanation": "TCP ensures reliability via handshakes and acknowledgments. UDP sends raw packets instantly, useful for live video or stats, but not for database integrity."
+  },
+  {
+    "id": "net_09",
+    "question": "What does the 'TCP Slow Start' algorithm do?",
+    "options": ["It prevents the CPU from overheating.", "It artificially delays the first packet to check for security threats.", "It gradually increases the transmission speed to probe the network's capacity without causing congestion.", "It slows down the connection if a user is idle."],
+    "correct": "It gradually increases the transmission speed to probe the network's capacity without causing congestion.",
+    "explanation": "A new connection doesn't immediately transmit at 10 Gbps. It ramps up. Short-lived connections close before ever reaching max speed."
+  },
+  {
+    "id": "net_10",
+    "question": "Which diagnostic tool measures pure bandwidth throughput between two servers?",
+    "options": ["ping", "traceroute", "iperf3", "dig"],
+    "correct": "iperf3",
+    "explanation": "`iperf3` requires a server and a client. It blasts data across the network to measure the absolute maximum TCP/UDP throughput available."
+  },
+  {
+    "id": "net_11",
+    "question": "Why is a VPC (Virtual Private Cloud) 'Private' subnet isolated?",
+    "options": ["It has no route to an Internet Gateway, meaning inbound internet traffic cannot reach it.", "It uses encrypted routing tables.", "It is hosted on physical on-premise hardware.", "It uses IPv6 instead of IPv4."],
+    "correct": "It has no route to an Internet Gateway, meaning inbound internet traffic cannot reach it.",
+    "explanation": "Databases and data processing nodes belong in Private Subnets. They can only communicate internally, or externally via a NAT Gateway."
+  },
+  {
+    "id": "net_12",
+    "question": "What causes TCP 'Head-of-Line Blocking'?",
+    "options": ["A router blocking port 80.", "One lost packet forces the entire TCP stream to halt and wait for retransmission, blocking all subsequent packets.", "A load balancer refusing new connections.", "DNS taking too long to resolve."],
+    "correct": "One lost packet forces the entire TCP stream to halt and wait for retransmission, blocking all subsequent packets.",
+    "explanation": "Because TCP guarantees order, if packet 2 is lost, packets 3, 4, and 5 cannot be processed by the application until packet 2 is successfully re-transmitted."
+  },
+  {
+    "id": "net_13",
+    "question": "What tool captures raw network packets for deep inspection (e.g., viewing the physical TCP handshake)?",
+    "options": ["netstat", "ss", "tcpdump", "nmap"],
+    "correct": "tcpdump",
+    "explanation": "`tcpdump` intercepts traffic on the network interface card. You can save this to a .pcap file and analyze the exact bytes in Wireshark."
+  },
+  {
+    "id": "net_14",
+    "question": "What is the role of a NAT (Network Address Translation) Gateway?",
+    "options": ["To translate IPv4 to IPv6.", "To allow resources in a private subnet to initiate outbound internet traffic, while blocking inbound connections.", "To load balance traffic across regions.", "To encrypt traffic between AZs."],
+    "correct": "To allow resources in a private subnet to initiate outbound internet traffic, while blocking inbound connections.",
+    "explanation": "A NAT sits in a public subnet. It masks the private IP of your worker nodes, allowing them to download updates from the internet without exposing them to attacks."
+  },
+  {
+    "id": "net_15",
+    "question": "If your script throws 'UnknownHostException', which tool should you use to debug?",
+    "options": ["ping", "dig", "curl", "ss"],
+    "correct": "dig",
+    "explanation": "`dig` (Domain Information Groper) queries DNS name servers. It proves whether your machine can translate the domain name into an IP address."
+  },
+  {
+    "id": "net_16",
+    "question": "What does TCP Window Scaling solve?",
+    "options": ["It resizes images over the network.", "It allows TCP to send more than 64KB of unacknowledged data at once, which is critical for high-bandwidth, high-latency links.", "It opens multiple terminal windows for debugging.", "It balances CPU load."],
+    "correct": "It allows TCP to send more than 64KB of unacknowledged data at once, which is critical for high-bandwidth, high-latency links.",
+    "explanation": "Without window scaling (BDP - Bandwidth Delay Product), a 10Gbps fiber link to Europe will operate at mere Megabits per second because the sender waits for ACKs."
+  },
+  {
+    "id": "net_17",
+    "question": "In the OSI model, what layer do IP Addresses exist on?",
+    "options": ["Layer 2 (Data Link)", "Layer 3 (Network)", "Layer 4 (Transport)", "Layer 7 (Application)"],
+    "correct": "Layer 3 (Network)",
+    "explanation": "Layer 2 uses MAC addresses. Layer 3 routes via IP addresses. Layer 4 uses Ports (TCP/UDP). Layer 7 is HTTP/Application logic."
+  },
+  {
+    "id": "net_18",
+    "question": "Which protocol powers modern gRPC data streaming?",
+    "options": ["HTTP/1.1", "HTTP/2", "WebSockets", "FTP"],
+    "correct": "HTTP/2",
+    "explanation": "gRPC heavily relies on HTTP/2 because it supports multiplexing—sending multiple concurrent streams of data over a single, long-lived TCP connection."
+  },
+  {
+    "id": "net_19",
+    "question": "What command replaces `netstat` on modern Linux to view all open sockets and ports?",
+    "options": ["lsof", "ss", "ip route", "ifconfig"],
+    "correct": "ss",
+    "explanation": "`ss` (Socket Statistics) is faster and more detailed than netstat. `ss -atn` shows all active TCP connections and their current state."
+  },
+  {
+    "id": "net_20",
+    "question": "What is the primary difference between a Forward Proxy and a Reverse Proxy?",
+    "options": ["Forward proxies are faster.", "A forward proxy protects the client (e.g. corporate firewall); A reverse proxy protects the server (e.g. Nginx).", "Reverse proxies only handle UDP.", "There is no difference."],
+    "correct": "A forward proxy protects the client (e.g. corporate firewall); A reverse proxy protects the server (e.g. Nginx).",
+    "explanation": "Reverse proxies (like ALB, Nginx, HAProxy) sit in front of your data nodes to handle load balancing, SSL termination, and security."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "linux_01",
+    "question": "What is the primary performance cost of making a system call (e.g., reading a file)?",
+    "options": ["Disk I/O latency", "Context switching between User Space and Kernel Space", "CPU cache invalidation", "RAM allocation overhead"],
+    "correct": "Context switching between User Space and Kernel Space",
+    "explanation": "Syscalls force the CPU to switch from User Mode to Kernel Mode, which involves saving state, flushing registers, and executing privileged code, making it an expensive operation."
+  },
+  {
+    "id": "linux_02",
+    "question": "Which physical component of the Linux filesystem stores metadata like permissions and file size, but NOT the file name?",
+    "options": ["Superblock", "Directory Entry (dentry)", "Inode", "Data Block"],
+    "correct": "Inode",
+    "explanation": "Inodes store all metadata about a file (size, permissions, physical block locations). File names are stored in Directory Entries that point to the Inode."
+  },
+  {
+    "id": "linux_03",
+    "question": "What happens if a Linux server runs out of Inodes, even if it has 500GB of free disk space?",
+    "options": ["The kernel automatically compresses existing files.", "You cannot create any new files or directories.", "The system will swap data to RAM.", "Existing files will be truncated."],
+    "correct": "You cannot create any new files or directories.",
+    "explanation": "Every file requires an Inode. If you have millions of 1KB files, you can exhaust the Inode table before the physical disk space is full."
+  },
+  {
+    "id": "linux_04",
+    "question": "How does the Linux Page Cache improve database read performance?",
+    "options": ["By compressing the data before sending it to the CPU.", "By keeping frequently accessed disk blocks in unused RAM.", "By bypassing the kernel completely.", "By writing data to an NVMe swap partition."],
+    "correct": "By keeping frequently accessed disk blocks in unused RAM.",
+    "explanation": "Linux aggressively uses free RAM as a Page Cache to store disk blocks. Subsequent reads for that data are served from memory at microsecond speeds."
+  },
+  {
+    "id": "linux_05",
+    "question": "What triggers the Linux OOM (Out of Memory) Killer?",
+    "options": ["A process trying to access unallocated memory (Segfault).", "The system running out of physical RAM and Swap space.", "A CPU spike lasting longer than 60 seconds.", "Too many file descriptors being opened."],
+    "correct": "The system running out of physical RAM and Swap space.",
+    "explanation": "When absolute memory is exhausted, the kernel intervenes and kills processes (using a heuristic score) to free up memory and prevent a total system crash."
+  },
+  {
+    "id": "linux_06",
+    "question": "What is a 'Zombie Process' in Linux?",
+    "options": ["A process that has crashed and is caught in an infinite loop.", "A background process detached from the terminal.", "A process that has finished executing, but its parent hasn't read its exit status.", "A malware process masking its PID."],
+    "correct": "A process that has finished executing, but its parent hasn't read its exit status.",
+    "explanation": "Zombies are dead processes waiting for their parent to acknowledge their death (via the `wait()` syscall). They consume no CPU, but they do consume a PID."
+  },
+  {
+    "id": "linux_07",
+    "question": "Which tool intercepts and records all system calls made by a process?",
+    "options": ["top", "strace", "tcpdump", "iostat"],
+    "correct": "strace",
+    "explanation": "`strace` attaches to a process and prints every interaction it has with the kernel, making it the ultimate tool for debugging 'black box' applications."
+  },
+  {
+    "id": "linux_08",
+    "question": "What does a Load Average of '4.0' mean on a single-core CPU?",
+    "options": ["The CPU is at 4% utilization.", "The CPU is idle.", "The CPU is perfectly saturated.", "The CPU is overloaded, with 3 processes waiting in the queue."],
+    "correct": "The CPU is overloaded, with 3 processes waiting in the queue.",
+    "explanation": "Load average represents the number of processes running or waiting. On a 1-core machine, a load of 1.0 is 100% saturation. 4.0 means 1 is running and 3 are waiting."
+  },
+  {
+    "id": "linux_09",
+    "question": "What is the difference between a Hard Link and a Soft (Symbolic) Link?",
+    "options": ["Hard links point to the file name; Soft links point to the Inode.", "Hard links can cross file systems; Soft links cannot.", "Hard links point directly to the Inode; Soft links point to a file path.", "Soft links are faster to read than Hard links."],
+    "correct": "Hard links point directly to the Inode; Soft links point to a file path.",
+    "explanation": "Because Hard Links point to the Inode, they cannot span across different disk partitions. Soft links are just text files containing a path."
+  },
+  {
+    "id": "linux_10",
+    "question": "What is the primary difference between SIGTERM (15) and SIGKILL (9)?",
+    "options": ["SIGKILL allows the program to save state; SIGTERM does not.", "SIGTERM asks the program to exit gracefully; SIGKILL forces the kernel to terminate it immediately.", "SIGTERM is only used for background processes.", "There is no difference."],
+    "correct": "SIGTERM asks the program to exit gracefully; SIGKILL forces the kernel to terminate it immediately.",
+    "explanation": "Programs can catch and handle SIGTERM to clean up connections. SIGKILL cannot be caught; the kernel instantly destroys the process."
+  },
+  {
+    "id": "linux_11",
+    "question": "What is the purpose of the /proc filesystem?",
+    "options": ["To store user profile data.", "To hold temporary downloaded files.", "It is a virtual filesystem exposing kernel and process state in real-time.", "To store compiled binary executables."],
+    "correct": "It is a virtual filesystem exposing kernel and process state in real-time.",
+    "explanation": "Files in /proc don't exist on disk; they are generated dynamically by the kernel when you read them, providing a window into RAM and process data."
+  },
+  {
+    "id": "linux_12",
+    "question": "Why is 'tmpfs' highly effective for temporary data processing?",
+    "options": ["It automatically encrypts the data.", "It stores files completely in RAM, avoiding disk I/O.", "It compresses data by 90%.", "It replicates data across the network automatically."],
+    "correct": "It stores files completely in RAM, avoiding disk I/O.",
+    "explanation": "tmpfs is a memory-backed file system. Reading and writing to it happens at the speed of RAM, making it perfect for temporary ETL staging."
+  },
+  {
+    "id": "linux_13",
+    "question": "In Linux permissions, what does 'chmod 755' mean?",
+    "options": ["Read/Write for everyone.", "Read/Write/Execute for owner, Read/Execute for group and others.", "Execute only for everyone.", "Full control for group, no control for owner."],
+    "correct": "Read/Write/Execute for owner, Read/Execute for group and others.",
+    "explanation": "7 (4+2+1) is Read/Write/Execute for the user. 5 (4+1) is Read/Execute for the group and public."
+  },
+  {
+    "id": "linux_14",
+    "question": "What is an 'Orphan Process'?",
+    "options": ["A process with no PID.", "A process that has crashed.", "A child process whose parent has terminated; it is reassigned to the init/systemd process.", "A process running on a detached CPU core."],
+    "correct": "A child process whose parent has terminated; it is reassigned to the init/systemd process.",
+    "explanation": "If a parent dies before the child, the child is orphaned. The kernel automatically reparents it to PID 1 (systemd) to ensure it gets cleaned up eventually."
+  },
+  {
+    "id": "linux_15",
+    "question": "What does the 'Swappiness' kernel parameter control?",
+    "options": ["How fast the CPU switches between threads.", "How aggressively the kernel moves idle RAM pages to disk swap space.", "The speed of the network interface card.", "The size of the Page Cache."],
+    "correct": "How aggressively the kernel moves idle RAM pages to disk swap space.",
+    "explanation": "A high swappiness value favors moving application memory to disk to free up RAM for the Page Cache. A low value (common for databases) avoids swapping."
+  },
+  {
+    "id": "linux_16",
+    "question": "Which technology allows Linux to limit the CPU and Memory usage of a specific process?",
+    "options": ["cgroups (Control Groups)", "namespaces", "chroot", "iptables"],
+    "correct": "cgroups (Control Groups)",
+    "explanation": "cgroups constrain resource usage (CPU, RAM, I/O). Namespaces isolate visibility (what a process can see). Together, they form the basis of Docker containers."
+  },
+  {
+    "id": "linux_17",
+    "question": "What is the fundamental difference between a Process and a Thread in Linux?",
+    "options": ["Threads are faster to execute.", "Processes share memory; Threads have isolated memory.", "Threads share the same memory space and file descriptors; Processes have isolated memory spaces.", "There is no difference in the Linux kernel."],
+    "correct": "Threads share the same memory space and file descriptors; Processes have isolated memory spaces.",
+    "explanation": "Threads are lightweight because they exist within a parent Process's memory space, avoiding the overhead of copying memory during creation."
+  },
+  {
+    "id": "linux_18",
+    "question": "What is the maximum number of File Descriptors a single Linux system can have?",
+    "options": ["1024", "65535", "It is defined by the kernel parameter fs.file-max", "Unlimited"],
+    "correct": "It is defined by the kernel parameter fs.file-max",
+    "explanation": "While defaults exist (often 1024 per process), the system-wide absolute maximum is configurable via sysctl `fs.file-max`."
+  },
+  {
+    "id": "linux_19",
+    "question": "What does the 'mmap()' system call do?",
+    "options": ["Maps a physical network port to a virtual one.", "Maps a file on disk directly into the RAM address space of a process.", "Maps a Docker container to the host.", "Measures the latency of a disk sector."],
+    "correct": "Maps a file on disk directly into the RAM address space of a process.",
+    "explanation": "mmap allows a program to read/write to a file as if it were an array in RAM, bypassing standard read/write syscall overhead. Heavily used by databases."
+  },
+  {
+    "id": "linux_20",
+    "question": "Why is it dangerous to parse logs directly on a production database server?",
+    "options": ["It changes the file permissions.", "Log parsing tools like grep/awk compete with the database for CPU cache and Page Cache memory.", "It locks the file preventing the database from writing.", "It corrupts the inode table."],
+    "correct": "Log parsing tools like grep/awk compete with the database for CPU cache and Page Cache memory.",
+    "explanation": "Running heavy file scans on a DB server flushes the DB's hot data out of the RAM Page Cache, devastating query performance."
+  }
+]

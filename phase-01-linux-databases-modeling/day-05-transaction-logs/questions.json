@@ -1,0 +1,142 @@
+[
+    {
+        "id": "wal_01",
+        "question": "What does the Write‑Ahead Logging (WAL) principle guarantee?",
+        "options": ["Data pages are written before the log", "The log is written before data pages are flushed to disk", "Checkpoints occur before any commit", "Undo logs are written after redo logs"],
+        "correct": "The log is written before data pages are flushed to disk",
+        "explanation": "WAL ensures that every change is recorded in the log before the corresponding data page is written, enabling crash recovery."
+    },
+    {
+        "id": "wal_02",
+        "question": "What is an LSN (Log Sequence Number) used for?",
+        "options": ["To uniquely identify each log record and track checkpoint position", "To encrypt the transaction log", "To store the transaction commit timestamp", "To compress WAL segments"],
+        "correct": "To uniquely identify each log record and track checkpoint position",
+        "explanation": "LSNs are monotonically increasing identifiers that allow recovery to start from the last checkpoint and replay forward."
+    },
+    {
+        "id": "wal_03",
+        "question": "Which PostgreSQL parameter forces a log flush at every commit?",
+        "options": ["wal_level = replica", "synchronous_commit = on", "fsync = off", "checkpoint_timeout = 0"],
+        "correct": "synchronous_commit = on",
+        "explanation": "synchronous_commit = on (default) waits for WAL flush to disk before returning commit success. Setting it to off risks losing recent commits after a crash."
+    },
+    {
+        "id": "wal_04",
+        "question": "What is the main advantage of group commit?",
+        "options": ["It reduces the number of fsync calls by batching multiple commit requests", "It compresses the WAL", "It encrypts the transaction log", "It disables checkpoints"],
+        "correct": "It reduces the number of fsync calls by batching multiple commit requests",
+        "explanation": "Instead of one fsync per transaction, group commit waits for many transactions to commit together, issuing a single fsync."
+    },
+    {
+        "id": "wal_05",
+        "question": "During crash recovery, what does the REDO phase do?",
+        "options": ["Rolls back uncommitted transactions", "Reapplies logged changes from the last checkpoint onward", "Deletes temporary files", "Recreates the control file"],
+        "correct": "Reapplies logged changes from the last checkpoint onward",
+        "explanation": "The REDO phase ensures that all changes that were committed (or even uncommitted) are reapplied so that data files reflect the latest state."
+    },
+    {
+        "id": "wal_06",
+        "question": "How does a checkpoint improve recovery time?",
+        "options": ["By truncating the transaction log", "By ensuring all dirty pages are flushed to disk, reducing the amount of log to replay", "By compressing the WAL", "By removing undo records"],
+        "correct": "By ensuring all dirty pages are flushed to disk, reducing the amount of log to replay",
+        "explanation": "Checkpoints mark a point in the log where all previous data pages are on disk. Recovery only needs to replay from the checkpoint forward."
+    },
+    {
+        "id": "wal_07",
+        "question": "Which InnoDB setting provides full durability (flush to disk on commit)?",
+        "options": ["innodb_flush_log_at_trx_commit = 0", "innodb_flush_log_at_trx_commit = 1", "innodb_flush_log_at_trx_commit = 2", "innodb_flush_log_at_trx_commit = 3"],
+        "correct": "innodb_flush_log_at_trx_commit = 1",
+        "explanation": "Value 1 ensures the redo log is written and flushed to disk at each commit, giving full ACID durability."
+    },
+    {
+        "id": "wal_08",
+        "question": "What is a typical symptom of a very large WAL (log) accumulation?",
+        "options": ["Disk space exhaustion", "Faster commit times", "Increased checkpoint frequency", "Reduced fsync latency"],
+        "correct": "Disk space exhaustion",
+        "explanation": "If WAL files cannot be recycled (e.g., due to a lagging replica or a dropped replication slot), the pg_wal directory grows until disk fills."
+    },
+    {
+        "id": "wal_09",
+        "question": "How can you check the current WAL flush LSN in PostgreSQL?",
+        "options": ["SELECT pg_current_wal_lsn()", "SELECT pg_wal_replay_pause()", "SELECT pg_walfile_name()", "SELECT pg_wal_replay_resume()"],
+        "correct": "SELECT pg_current_wal_lsn()",
+        "explanation": "pg_current_wal_lsn() returns the LSN of the last WAL record written, useful for monitoring replication lag."
+    },
+    {
+        "id": "wal_10",
+        "question": "What happens if you set `fsync = off` in PostgreSQL?",
+        "options": ["The database will corrupt data after a crash", "Writes become asynchronous, but crash can cause data loss", "Checkpoints are disabled", "The WAL is encrypted"],
+        "correct": "Writes become asynchronous, but crash can cause data loss",
+        "explanation": "Turning off fsync trades durability for performance. After a crash, data may be lost or corrupted, so it should never be used in production."
+    },
+    {
+        "id": "wal_11",
+        "question": "Which component of the log is used to roll back an uncommitted transaction?",
+        "options": ["Redo log", "Undo log", "Checkpoint record", "Commit timestamp"],
+        "correct": "Undo log",
+        "explanation": "The undo log contains before‑images that allow aborting transactions and rolling back their changes during recovery."
+    },
+    {
+        "id": "wal_12",
+        "question": "Why does a long‑running transaction prevent WAL recycling?",
+        "options": ["It holds a snapshot that references old LSNs", "It locks the WAL files", "It increases checkpoint timeout", "It disables autovacuum"],
+        "correct": "It holds a snapshot that references old LSNs",
+        "explanation": "PostgreSQL cannot discard WAL that might be needed for that transaction's snapshot. The WAL accumulates until the transaction ends."
+    },
+    {
+        "id": "wal_13",
+        "question": "What is the purpose of `pg_control` file?",
+        "options": ["To store the current checkpoint location and database state", "To hold user authentication data", "To manage connection pool limits", "To cache query plans"],
+        "correct": "To store the current checkpoint location and database state",
+        "explanation": "The pg_control file is critical for recovery – it tells PostgreSQL where the last checkpoint occurred and the database system identifier."
+    },
+    {
+        "id": "wal_14",
+        "question": "Which command forces a checkpoint in PostgreSQL?",
+        "options": ["CHECKPOINT", "VACUUM", "ANALYZE", "REINDEX"],
+        "correct": "CHECKPOINT",
+        "explanation": "CHECKPOINT forces all dirty buffers to be written to disk and updates the control file. It is used to reduce recovery time."
+    },
+    {
+        "id": "wal_15",
+        "question": "In InnoDB, what does a value of `2` for `innodb_flush_log_at_trx_commit` mean?",
+        "options": ["Flush log to disk at each commit", "Write log to OS cache, flush every second", "Do not write log at all", "Flush log only on checkpoint"],
+        "correct": "Write log to OS cache, flush every second",
+        "explanation": "Value 2 gives better performance but can lose up to one second of transactions if the server crashes (OS cache not yet flushed to disk)."
+    },
+    {
+        "id": "wal_16",
+        "question": "What is the typical fsync latency range for a modern NVMe drive?",
+        "options": ["10-50 microseconds", "200-500 microseconds", "10-20 milliseconds", "200-500 milliseconds"],
+        "correct": "200-500 microseconds",
+        "explanation": "NVMe drives with power‑loss protection can fsync in under 1ms, usually 200‑500µs, which is much faster than spinning disks (5‑10ms)."
+    },
+    {
+        "id": "wal_17",
+        "question": "What is the primary risk of setting `synchronous_commit = remote_apply`?",
+        "options": ["Increased commit latency", "Possible data loss if replica crashes before applying", "WAL files are not compressed", "Checkpoints are disabled"],
+        "correct": "Possible data loss if replica crashes before applying",
+        "explanation": "remote_apply waits for the replica to apply the WAL. If the replica crashes after confirming but before applying, the primary may still have the data, but the replica lost it – not as safe as 'on'."
+    },
+    {
+        "id": "wal_18",
+        "question": "Which tool benchmarks fsync performance on PostgreSQL?",
+        "options": ["pg_test_fsync", "pgbench", "pg_stat_statements", "pg_waldump"],
+        "correct": "pg_test_fsync",
+        "explanation": "pg_test_fsync measures the time for various sync methods (fsync, fdatasync, open_sync) and helps choose the best for the OS and hardware."
+    },
+    {
+        "id": "wal_19",
+        "question": "During recovery, what does the UNDO phase do?",
+        "options": ["Reapplies committed transactions", "Rolls back transactions that were not committed at the time of crash", "Compresses the WAL", "Deletes old WAL files"],
+        "correct": "Rolls back transactions that were not committed at the time of crash",
+        "explanation": "After REDO, the database must abort any transactions that were still running when the crash occurred. It uses undo logs to reverse their changes."
+    },
+    {
+        "id": "wal_20",
+        "question": "How does a battery‑backed RAID controller help with durability?",
+        "options": ["It caches writes and flushes them on power loss", "It compresses the WAL", "It reduces fsync frequency", "It encrypts data at rest"],
+        "correct": "It caches writes and flushes them on power loss",
+        "explanation": "Battery‑backed write cache allows the controller to acknowledge writes without waiting for disk platters, while ensuring data is not lost on power outage."
+    }
+]

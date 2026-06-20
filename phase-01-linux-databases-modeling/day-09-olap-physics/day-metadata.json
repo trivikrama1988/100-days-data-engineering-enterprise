@@ -1,0 +1,17 @@
+{
+    "title": "OLTP vs OLAP Physics – Row vs Column, MPP",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": ["oltp", "olap", "columnar", "row-oriented", "mpp"],
+    "prerequisites": ["day-04-storage-engines", "basic-sql"],
+    "learning_objectives": [
+        "Explain why row‑oriented storage is inefficient for aggregation queries",
+        "Describe columnar storage and its compression techniques (dictionary, RLE, delta)",
+        "Use Parquet and measure I/O reduction via column projection",
+        "Understand MPP architecture and how data distribution affects performance",
+        "Differentiate vectorised execution from tuple‑at‑a‑time",
+        "Choose the right engine (OLTP vs OLAP) based on access patterns"
+    ],
+    "last_updated": "2026-05-31T12:00:00Z"
+}

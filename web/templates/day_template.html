@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ day_title }} | Enterprise Data Platform</title>
+
+    <style id="phase-accent">:root { {{ dynamic_styles }} }</style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css?v=18">
+    <link rel="stylesheet" href="../css/styles-patch.css?v=18">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'loose',fontFamily:'Geist Sans, Inter, sans-serif'});
+        window.mermaidAPI=mermaid;
+    </script>
+
+    <script src="../js/telemetry.js"></script>
+    <script src="../js/theme.js" defer></script>
+</head>
+<body class="{{ phase }}">
+
+<nav class="top-nav">
+    <a href="../index.html" class="back-link">← Dashboard</a>
+    <div style="display:flex;gap:1rem;align-items:center;">
+        <div id="theme-switcher-container"></div>
+        <div id="user-profile-badge" class="user-badge"></div>
+    </div>
+</nav>
+
+<div class="layout-container">
+    <header class="page-header">
+        <div class="metadata-badge">Data Engineering // {{ difficulty }} // {{ time }}</div>
+        <h1 class="page-title">{{ day_title }}</h1>
+    </header>
+
+    <div class="module-navigation" role="tablist" aria-label="Lesson sections">
+        <button class="mod-tab active" role="tab" aria-selected="true"  aria-controls="tab-readme"       id="tab-btn-readme"       onclick="switchTab(event,'tab-readme')">Overview</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-notes"        id="tab-btn-notes"        onclick="switchTab(event,'tab-notes')">Notes</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-architecture" id="tab-btn-architecture" onclick="switchTab(event,'tab-architecture')">Architecture</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-commands"     id="tab-btn-commands"     onclick="switchTab(event,'tab-commands')">Commands</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-debugging"    id="tab-btn-debugging"    onclick="switchTab(event,'tab-debugging')">Debugging</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-assignments"  id="tab-btn-assignments"  onclick="switchTab(event,'tab-assignments')">Assignments</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-notebook"     id="tab-btn-notebook"     onclick="switchTab(event,'tab-notebook')">Notebook</button>
+        <button class="mod-tab"        role="tab" aria-selected="false" aria-controls="tab-quiz"         id="tab-btn-quiz"         onclick="switchTab(event,'tab-quiz')">Quiz</button>
+    </div>
+
+    <main id="content" class="content-body lesson-content">
+        <!-- .prose class on readme/notes/architecture = typography scope (Bug 2) -->
+        <div id="tab-readme"       class="tab-content prose" role="tabpanel" aria-labelledby="tab-btn-readme"       style="display:block;">{{ markdown_content }}</div>
+        <div id="tab-notes"        class="tab-content prose" role="tabpanel" aria-labelledby="tab-btn-notes"        style="display:none;">{{ notes_content }}</div>
+        <div id="tab-architecture" class="tab-content prose" role="tabpanel" aria-labelledby="tab-btn-architecture" style="display:none;">{{ architecture_content }}</div>
+        <!-- .prose gives headings/descriptions proper sans-serif type; .cmd-block code is self-styled -->
+        <div id="tab-commands"     class="tab-content prose" role="tabpanel" aria-labelledby="tab-btn-commands"     style="display:none;">{{ commands_content }}</div>
+        <div id="tab-debugging"    class="tab-content prose" role="tabpanel" aria-labelledby="tab-btn-debugging"    style="display:none;">{{ debugging_content }}</div>
+        <div id="tab-assignments"  class="tab-content"       role="tabpanel" aria-labelledby="tab-btn-assignments"  style="display:none;">{{ assignments_content }}</div>
+        <div id="tab-notebook"     class="tab-content"       role="tabpanel" aria-labelledby="tab-btn-notebook"     style="display:none;">
+            <div id="notebook-status"    class="notebook-status"></div>
+            <div id="notebook-container" class="notebook-container"></div>
+        </div>
+        <div id="tab-quiz" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-quiz" style="display:none;">
+            <section id="quiz-section" class="quiz-container">
+                <div class="quiz-header"><h2>Knowledge Validation</h2><p>Verify your understanding of this module.</p></div>
+                <div id="quiz-render-target" aria-live="polite"></div>
+                <div id="quiz-notification" style="margin-top:1rem;font-weight:500;"></div>
+            </section>
+        </div>
+    </main>
+
+    <div class="completion-section">
+        <button id="complete-lesson-btn" class="submit-btn" style="width:auto;background:#10b981;">✓ Mark Lesson Complete</button>
+    </div>
+</div>
+
+<script>
+/* =============================================================================
+   BUG 4: wrapCommandBlocks(panel)
+   Converts every bare <pre><code> block inside `panel` to:
+     <div class="cmd-block">
+       <div class="cmd-code">…raw text…</div>
+       <button class="copy-btn">Copy</button>
+     </div>
+   Skips: Mermaid, already-wrapped blocks, solution boxes, notebook cells.
+   Idempotent: sets panel.dataset.cmdWrapped so repeated calls are no-ops.
+============================================================================= */
+function wrapCommandBlocks(panel) {
+    if (!panel || panel.dataset.cmdWrapped) return;
+    panel.dataset.cmdWrapped = '1';
+    panel.querySelectorAll('pre').forEach(pre => {
+        if (pre.closest('.cmd-block') ||
+            pre.classList.contains('mermaid') ||
+            pre.closest('.notebook-cell') ||
+            pre.closest('.solution-body') ||
+            pre.closest('.solution-content')) return;
+
+        const text = (pre.querySelector('code') || pre).textContent;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'cmd-block';
+
+        const codeDiv = document.createElement('div');
+        codeDiv.className = 'cmd-code';
+        codeDiv.textContent = text;           // textContent — no XSS risk
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = 'Copy';
+        copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+
+        wrapper.appendChild(codeDiv);
+        wrapper.appendChild(copyBtn);
+        pre.replaceWith(wrapper);
+    });
+}
+
+/* =============================================================================
+   BUG 1: buildAssignmentAccordions(panel)
+   Transforms static build.js HTML output into class-based accordion DOM:
+
+   BEFORE (build.js output):
+     <h2>Task 1: …</h2>
+     <p>…content…</p>
+     <details class="solution-details"><summary>…</summary><div class="solution-content">…</div></details>
+
+   AFTER (accordion DOM):
+     <div class="assignment-card">
+       <div class="assignment-header" role="button" tabindex="0">Task 1: …</div>
+       <div class="assignment-body prose">
+         <p>…content…</p>
+         <div class="solution-wrapper">
+           <button class="solution-toggle">📖 Show Solution</button>
+           <div class="solution-body prose">…</div>
+         </div>
+       </div>
+     </div>
+
+   Idempotent via panel.dataset.accordionBuilt.
+============================================================================= */
+function buildAssignmentAccordions(panel) {
+    if (!panel || panel.dataset.accordionBuilt) return;
+    panel.dataset.accordionBuilt = '1';
+
+    // Collect direct-child h2s (Task headings)
+    const h2s = [...panel.querySelectorAll(':scope > h2')];
+    if (!h2s.length) return;
+
+    h2s.forEach(h2 => {
+        // Gather siblings until next h2 (or end of parent)
+        const siblings = [];
+        let node = h2.nextElementSibling;
+        while (node && node.tagName !== 'H2') {
+            siblings.push(node);
+            node = node.nextElementSibling;
+        }
+
+        // Build card
+        const card = document.createElement('div');
+        card.className = 'assignment-card';
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'assignment-header';
+        headerDiv.setAttribute('role', 'button');
+        headerDiv.setAttribute('tabindex', '0');
+        headerDiv.setAttribute('aria-expanded', 'false');
+        headerDiv.textContent = h2.textContent.trim();
+        card.appendChild(headerDiv);
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'assignment-body prose';
+
+        siblings.forEach(s => {
+            if (s.matches && s.matches('details.solution-details')) {
+                // Convert native <details> → custom .solution-wrapper
+                const summaryEl = s.querySelector('summary');
+                const contentEl = s.querySelector('.solution-content');
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'solution-wrapper';
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.className = 'solution-toggle';
+                toggleBtn.textContent = summaryEl
+                    ? summaryEl.textContent.trim()
+                    : '📖 Show Solution';
+
+                const solBody = document.createElement('div');
+                solBody.className = 'solution-body prose';
+                if (contentEl) solBody.innerHTML = contentEl.innerHTML;
+
+                wrapper.appendChild(toggleBtn);
+                wrapper.appendChild(solBody);
+                bodyDiv.appendChild(wrapper);
+            } else {
+                bodyDiv.appendChild(s);
+            }
+        });
+
+        card.appendChild(bodyDiv);
+        h2.replaceWith(card);
+    });
+}
+
+/* =============================================================================
+   BUG 1 + BUG 4: Unified event delegation
+   One listener on `document` handles ALL dynamic click targets:
+     1. .assignment-header  → toggle .assignment-card.open
+     2. .solution-toggle    → toggle .solution-body.open
+     3. .copy-btn           → copy .cmd-code text to clipboard
+   Works for elements added dynamically (by buildAssignmentAccordions or
+   wrapCommandBlocks) because delegation catches bubbled events at document.
+============================================================================= */
+document.addEventListener('click', function (e) {
+
+    // ── 1. Assignment accordion toggle ──────────────────────────────────────
+    const assignHeader = e.target.closest('.assignment-header');
+    if (assignHeader) {
+        const card   = assignHeader.closest('.assignment-card');
+        if (card) {
+            const isOpen = card.classList.toggle('open');
+            assignHeader.setAttribute('aria-expanded', String(isOpen));
+        }
+        return;
+    }
+
+    // ── 2. Solution toggle ───────────────────────────────────────────────────
+    const solToggle = e.target.closest('.solution-toggle');
+    if (solToggle) {
+        const solBody = solToggle.closest('.solution-wrapper')
+                            ?.querySelector('.solution-body');
+        if (solBody) {
+            const isOpen = solBody.classList.toggle('open');
+            solToggle.classList.toggle('open', isOpen);
+            // Flip the verb (Show ↔ Hide) while preserving any emoji prefix
+            const prefix = solToggle.textContent.match(/^[^\w]+/)?.[0] || '';
+            const rest   = solToggle.textContent.replace(/^[^\w]+/, '').replace(/^(Show|Hide)\s+/,'');
+            solToggle.textContent = prefix + (isOpen ? 'Hide ' : 'Show ') + rest;
+        }
+        return;
+    }
+
+    // ── 3. Copy button ───────────────────────────────────────────────────────
+    const copyBtn = e.target.closest('.copy-btn');
+    if (copyBtn) {
+        const codeDiv = copyBtn.closest('.cmd-block')?.querySelector('.cmd-code');
+        if (!codeDiv) return;
+        const text = codeDiv.innerText || codeDiv.textContent;
+
+        const flash = () => {
+            copyBtn.textContent = '✓ Copied';
+            copyBtn.classList.add('copied');
+            setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 2200);
+        };
+
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).then(flash).catch(() => fallbackCopy(text, flash));
+        } else {
+            fallbackCopy(text, flash);
+        }
+    }
+});
+
+// Keyboard activation for .assignment-header (role=button)
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const h = e.target.closest('.assignment-header');
+    if (h) { e.preventDefault(); h.click(); }
+});
+
+function fallbackCopy(text, cb) {
+    const ta = Object.assign(document.createElement('textarea'),
+        { value: text, style: 'position:fixed;opacity:0;top:0;left:0' });
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+}
+
+/* =============================================================================
+   Tab switching — integrates all four post-processors
+============================================================================= */
+async function switchTab(evt, tabId) {
+    document.querySelectorAll('.tab-content').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.mod-tab').forEach(b => {
+        b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+    });
+
+    const activeBtn = evt?.currentTarget || document.querySelector(`[aria-controls="${tabId}"]`);
+    if (activeBtn) { activeBtn.classList.add('active'); activeBtn.setAttribute('aria-selected','true'); }
+
+    const panel = document.getElementById(tabId);
+    if (panel) panel.style.display = 'block';
+
+    // Syntax highlight newly-visible blocks
+    if (typeof hljs !== 'undefined') {
+        document.querySelectorAll('.tab-content pre code:not([data-highlighted="yes"])')
+            .forEach(b => hljs.highlightElement(b));
+    }
+
+    // BUG 4: wrap <pre> into .cmd-block for command/debugging tabs
+    if (tabId === 'tab-commands' || tabId === 'tab-debugging') {
+        wrapCommandBlocks(panel);
+    }
+
+    // BUG 1: build accordion structure from static build.js output
+    if (tabId === 'tab-assignments') {
+        buildAssignmentAccordions(panel);
+    }
+
+    // Notebook lazy-load
+    if (tabId === 'tab-notebook') {
+        const c = document.getElementById('notebook-container');
+        if (c && c.innerHTML.trim() === '') {
+            const nbJson = document.getElementById('notebook-data')?.textContent;
+            if (nbJson && nbJson !== 'null') {
+                if (typeof window.renderNotebook === 'function') {
+                    window.renderNotebook(nbJson, 'notebook-container');
+                } else {
+                    c.innerHTML = '<p class="info-placeholder">Loading notebook engine…</p>';
+                    const poll = setInterval(() => {
+                        if (typeof window.renderNotebook === 'function') {
+                            clearInterval(poll);
+                            window.renderNotebook(nbJson, 'notebook-container');
+                        }
+                    }, 100);
+                }
+            }
+        }
+    }
+
+    // Mermaid
+    if (window.mermaidAPI && panel) {
+        const diagrams = panel.querySelectorAll('.mermaid');
+        if (diagrams.length) {
+            diagrams.forEach(d => d.removeAttribute('data-processed'));
+            try { await window.mermaidAPI.run({ nodes: diagrams }); }
+            catch (e) { console.warn('[Mermaid]', e); }
+        }
+    }
+}
+
+// Arrow-key tab navigation
+(function () {
+    const tabs = document.querySelectorAll('.mod-tab');
+    tabs.forEach((tab, idx) => {
+        tab.addEventListener('keydown', e => {
+            let next;
+            if      (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft')  next = (idx - 1 + tabs.length) % tabs.length;
+            else return;
+            tabs[next].focus(); tabs[next].click();
+        });
+    });
+})();
+
+// Lesson completion
+(function () {
+    const dayTitle = '{{ day_title }}';
+    const btn = document.getElementById('complete-lesson-btn');
+    if (!btn) return;
+    const get  = () => { try { return JSON.parse(localStorage.getItem('completed_days') || '[]'); } catch { return []; } };
+    const mark = t => { const c=get(); if(!c.includes(t)) c.push(t); localStorage.setItem('completed_days',JSON.stringify(c)); };
+    if (get().includes(dayTitle)) {
+        btn.disabled = true; btn.textContent = '✓ Lesson Completed'; btn.style.opacity = '0.6';
+    } else {
+        btn.addEventListener('click', () => {
+            mark(dayTitle); btn.disabled=true; btn.textContent='✓ Lesson Completed'; btn.style.opacity='0.6';
+            const toast = Object.assign(document.createElement('div'), {
+                textContent: '✓ Lesson marked complete! Returning to dashboard…',
+                style: 'position:fixed;bottom:24px;right:24px;background:var(--color-success);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.2)'
+            });
+            document.body.appendChild(toast);
+            setTimeout(() => { window.location.href = '../index.html'; }, 1800);
+        });
+    }
+})();
+</script>
+
+<script id="quiz-data"     type="application/json">{{ quiz_json }}</script>
+<script src="../js/quiz-engine.js?v=18" defer></script>
+
+<script id="notebook-data" type="application/json">{{ notebook_json }}</script>
+<script src="../js/notebook.js?v=18" defer></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof hljs !== 'undefined')
+        document.querySelectorAll('pre code:not([data-highlighted="yes"])').forEach(b => hljs.highlightElement(b));
+
+    const nbJson = document.getElementById('notebook-data')?.textContent;
+    if (!nbJson || nbJson === 'null') {
+        const c = document.getElementById('notebook-container');
+        if (c) c.innerHTML = '<p class="info-placeholder">No interactive notebook available for this lesson.</p>';
+    }
+
+    // Run post-processors for the default active tab (Overview) and preload cmd tabs
+    wrapCommandBlocks(document.getElementById('tab-commands'));
+    wrapCommandBlocks(document.getElementById('tab-debugging'));
+});
+</script>
+</body>
+</html>

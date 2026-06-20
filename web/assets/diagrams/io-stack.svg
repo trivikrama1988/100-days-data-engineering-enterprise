@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <rect width="500" height="400" fill="#f8fafc"/>
+  <text x="250" y="30" text-anchor="middle" font-size="20">Linux I/O Stack</text>
+  <rect x="150" y="50" width="200" height="40" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="250" y="75" text-anchor="middle">Application (syscall)</text>
+  <line x1="250" y1="90" x2="250" y2="110" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="150" y="110" width="200" height="40" fill="#fff3e0" stroke="#e65100"/>
+  <text x="250" y="135" text-anchor="middle">VFS</text>
+  <line x1="250" y1="150" x2="250" y2="170" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="150" y="170" width="200" height="40" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="250" y="195" text-anchor="middle">Page Cache</text>
+  <line x1="250" y1="210" x2="250" y2="230" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="150" y="230" width="200" height="40" fill="#ffebee" stroke="#c62828"/>
+  <text x="250" y="255" text-anchor="middle">Block Layer / Scheduler</text>
+  <line x1="250" y1="270" x2="250" y2="290" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="150" y="290" width="200" height="40" fill="#f3e5f5" stroke="#6a1b9a"/>
+  <text x="250" y="315" text-anchor="middle">Device Driver</text>
+  <line x1="250" y1="330" x2="250" y2="350" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="150" y="350" width="200" height="40" fill="#e0f7fa" stroke="#006064"/>
+  <text x="250" y="375" text-anchor="middle">NVMe / SSD / HDD</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="black"/></marker></defs>
+</svg>

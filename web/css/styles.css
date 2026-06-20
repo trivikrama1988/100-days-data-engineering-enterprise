@@ -1,0 +1,3621 @@
+/* ==========================================================================
+   ENTERPRISE DATA ENGINEERING PLATFORM
+   Tokenized Design System – Geist Fonts, 4px/8px Scale, Dynamic Theme
+   Based on UI/UX Audit & Redesign Strategy
+   ========================================================================== */
+
+/* ---------- Google Fonts (Geist Sans, Geist Mono, Inter, JetBrains Mono) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Geist Sans & Mono (Vercel fonts) – use local if available, else fallback */
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-font@latest/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-font@latest/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-font@latest/fonts/geist-sans/Geist-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-font@latest/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-font@latest/fonts/geist-mono/GeistMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* ---------- CSS Variables (Tokens) ---------- */
+:root {
+  /* Typography – Font Stacks */
+  --font-sans: 'Geist Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Typography – Scale (rem) */
+  --text-h1: 2.5rem;      /* 40px */
+  --text-h2: 1.5rem;      /* 24px */
+  --text-h3: 1.25rem;     /* 20px */
+  --text-h4: 1.125rem;    /* 18px */
+  --text-h5: 1rem;        /* 16px */
+  --text-h6: 0.875rem;    /* 14px */
+  --text-body-lg: 1.125rem;  /* 18px */
+  --text-body-base: 1rem;     /* 16px */
+  --text-body-sm: 0.875rem;    /* 14px */
+  --text-code-base: 0.875rem;  /* 14px */
+  --text-micro: 0.75rem;       /* 12px */
+
+  /* Line Heights (4pt baseline) */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* Spacing Scale (4px/8px increments) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadows (stacked micro-shadows + inset hairline) */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 0 1px var(--border-subtle) inset;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border-subtle) inset;
+
+  /* Surface hover (undefined token fix) */
+  --bg-surface-hover: #ECEEF1;
+
+  /* Light Theme Tokens (default) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F9FAFB;
+  --bg-tertiary: #F3F4F6;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --border-subtle: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --color-primary: #0070F3;
+  --color-secondary: #6B7280;
+  --color-accent: #7928CA;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Code syntax (light mode – GitHub Light) */
+  --syntax-bg: #F6F8FA;
+  --syntax-text: #24292E;
+  --syntax-keyword: #D73A49;
+  --syntax-function: #6F42C1;
+  --syntax-string: #032F62;
+  --syntax-comment: #6A737D;
+  --syntax-variable: #E36209;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-primary: #0D1117;
+  --bg-secondary: #161B22;
+  --bg-tertiary: #21262D;
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --border-subtle: #30363D;
+  --border-strong: #8B949E;
+  --color-primary: #58A6FF;
+  --color-secondary: #8B949E;
+  --color-accent: #D2A8FF;
+  --color-success: #2EA043;
+  --color-warning: #D29922;
+  --color-error: #F85149;
+  --color-info: #388BFD;
+  --bg-surface-hover: #1C2128;
+
+  /* Code syntax (dark mode – One Dark Pro) */
+  --syntax-bg: #282C34;
+  --syntax-text: #ABB2BF;
+  --syntax-keyword: #C678DD;
+  --syntax-function: #61AFEF;
+  --syntax-string: #98C379;
+  --syntax-comment: #5C6370;
+  --syntax-variable: #E5C07B;
+}
+
+/* AMOLED Theme Overrides */
+[data-theme="amoled"] {
+  --bg-primary: #000000;
+  --bg-secondary: #0A0A0A;
+  --bg-tertiary: #141414;
+  --text-primary: #E8E8E8;
+  --text-secondary: #909090;
+  --border-subtle: #1E1E1E;
+  --border-strong: #2E2E2E;
+  --color-primary: #4D9FFF;
+  --color-accent: #BB86FC;
+  --color-success: #03DAC6;
+  --color-warning: #FFB74D;
+  --color-error: #CF6679;
+  --color-info: #4FC3F7;
+  --bg-surface-hover: #111111;
+  --shadow-card: 0 0 0 1px var(--border-subtle);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.8);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.9);
+  /* AMOLED syntax — Material Dark variant, pure-black code bg saves battery */
+  --syntax-bg: #050505;
+  --syntax-text: #BABED4;
+  --syntax-keyword: #C792EA;
+  --syntax-function: #82AAFF;
+  --syntax-string: #C3E88D;
+  --syntax-comment: #546E7A;
+  --syntax-variable: #F78C6C;
+}
+
+/* High Contrast Theme Overrides */
+[data-theme="high-contrast"] {
+  /* Navy base — not pure black, gives border/shadow room to read */
+  --bg-primary: #0A0E1A;
+  --bg-secondary: #0F1628;
+  --bg-tertiary: #1A2340;
+  /* True white text on dark navy = real contrast without eye-burn */
+  --text-primary: #F0F4FF;
+  --text-secondary: #A8B8D8;
+  /* Borders need to be visible but not scream */
+  --border-subtle: #2A3A5C;
+  --border-strong: #4A6090;
+  /* Cyan-blue primary: universally readable, WCAG AA on dark navy at this weight */
+  --color-primary: #4FC3F7;
+  --color-accent: #CE93D8;
+  --color-success: #69F0AE;
+  --color-warning: #FFD54F;
+  --color-error: #FF5252;
+  --color-info: #64B5F6;
+  --bg-surface-hover: #1A2340;
+  --shadow-card: 0 0 0 1px var(--border-subtle);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.6);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.7);
+  /* Code blocks */
+  --syntax-bg: #060C1A;
+  --syntax-text: #CDD9F0;
+  --syntax-keyword: #82B1FF;
+  --syntax-function: #80DEEA;
+  --syntax-string: #C3E88D;
+  --syntax-comment: #607D8B;
+  --syntax-variable: #FFCB6B;
+}
+
+/* ---------- Global Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure buttons and inputs inherit the design-system font, not browser UA system-ui */
+button, input, select, textarea {
+  font-family: var(--font-sans);
+  font-size: inherit;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: var(--line-height-normal);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Typography – Headings & Text ---------- */
+.tab-content h1, .markdown-body h1 {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.05em;
+  line-height: var(--line-height-tight);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-xs);
+}
+.tab-content h2, .markdown-body h2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: var(--line-height-tight);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-2xs);
+  clear: both;
+}
+.tab-content h3, .markdown-body h3 {
+  font-size: var(--text-h3);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: var(--line-height-tight);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+.tab-content h4, .markdown-body h4 {
+  font-size: var(--text-h4);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+.tab-content p, .markdown-body p {
+  font-size: var(--text-body-base);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-md);
+  color: var(--text-primary);
+}
+.tab-content a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.tab-content a:hover {
+  text-decoration: underline;
+}
+.tab-content code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-tertiary);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+}
+.tab-content pre {
+  background: var(--syntax-bg);
+  color: var(--syntax-text);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-code-base);
+  line-height: var(--line-height-relaxed);
+}
+.tab-content pre code {
+  background: transparent !important;
+  padding: 0;
+  color: inherit;
+  font-family: var(--font-mono);
+}
+.tab-content blockquote {
+  border-left: 4px solid var(--color-primary);
+  background: var(--bg-secondary);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.tab-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-lg) 0;
+  overflow-x: auto;
+  display: block;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.tab-content th, .tab-content td {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  text-align: left;
+}
+.tab-content th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.tab-content strong, .tab-content b {
+  color: var(--text-primary);
+}
+.tab-content tr:nth-child(even) {
+  background: var(--bg-secondary);
+}
+.tab-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ---------- Layout Containers ---------- */
+.layout-container {
+  max-width: 1200px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-xl);
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+.dashboard-layout {
+  max-width: 1300px;
+}
+@media (max-width: 768px) {
+  .layout-container {
+    padding: var(--space-md);
+    margin: var(--space-md);
+  }
+}
+
+/* ---------- Navigation & Sidebar ---------- */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xl);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  /* rgba(var()) is invalid CSS; use opacity on a pseudo-element instead */
+  opacity: 0.97;
+}
+.back-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.back-link:hover {
+  color: var(--color-primary);
+}
+
+/* ---------- Theme Switcher ---------- */
+.theme-switcher {
+  display: flex;
+  gap: var(--space-2xs);
+  background: var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2xs);
+}
+.theme-btn {
+  background: transparent;
+  border: none;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.theme-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+.theme-btn.active {
+  background: var(--bg-primary);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Tabs ---------- */
+.module-navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-2xs);
+  overflow-x: auto;
+  border-bottom: 2px solid var(--border-subtle);
+  scrollbar-width: thin;
+}
+.mod-tab {
+  flex: 0 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.mod-tab:hover {
+  color: var(--text-primary);
+}
+.mod-tab.active {
+  color: var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+}
+
+/* ---------- Card Component ---------- */
+.ui-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ---------- Button Component ---------- */
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body-sm);
+  cursor: pointer;
+}
+
+/* ---------- Notebook Tab (Code Cell Architecture) ---------- */
+.notebook-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+.notebook-cell {
+  margin-bottom: var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.notebook-cell:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+.notebook-cell.markdown .cell-markdown {
+  padding: var(--space-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-primary);
+}
+.notebook-cell.code .cell-code-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.run-cell-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--color-primary);
+}
+.run-cell-btn:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+.notebook-cell.code pre {
+  margin: 0;
+  padding: var(--space-md);
+  background: var(--syntax-bg);
+  border-radius: 0;
+  overflow-x: auto;
+}
+.notebook-cell.code code {
+  font-family: var(--font-mono);
+  font-size: var(--text-code-base);
+  color: var(--syntax-text);
+  background: transparent;
+}
+.cell-output {
+  padding: var(--space-md);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-code-base);
+  white-space: pre-wrap;
+  color: var(--text-secondary);
+}
+/* Execution indicator */
+.cell-output.running {
+  border-left: 4px solid var(--color-warning);
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------
+   HLJS TOKEN OVERRIDES — neutralise the external base16/default.min.css
+   and re-map every hljs class to our --syntax-* design tokens.
+   This makes syntax highlighting respect dark / amoled / HC themes.
+   ------------------------------------------------------------------ */
+.hljs {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+}
+/* Keywords: if, for, return, import, def, class … */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-name,
+.hljs-tag {
+  color: var(--syntax-keyword) !important;
+  font-weight: 500;
+}
+/* Functions, method names, class names */
+.hljs-function,
+.hljs-title,
+.hljs-attr,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: var(--syntax-function) !important;
+}
+/* Strings and template literals */
+.hljs-string,
+.hljs-doctag,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-addition {
+  color: var(--syntax-string) !important;
+}
+/* Comments */
+.hljs-comment,
+.hljs-meta,
+.hljs-quote {
+  color: var(--syntax-comment) !important;
+  font-style: italic;
+}
+/* Variables, numbers, constants */
+.hljs-variable,
+.hljs-number,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-deletion {
+  color: var(--syntax-variable) !important;
+}
+/* Operators and punctuation — keep close to base text */
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--syntax-text) !important;
+  opacity: 0.85;
+}
+/* Emphasis */
+.hljs-emphasis { font-style: italic; }
+.hljs-strong   { font-weight: 600; }
+
+/* Notebook markdown cell text inherits design system, not hljs */
+.cell-markdown {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-base);
+  line-height: var(--line-height-relaxed);
+}
+.cell-markdown h1, .cell-markdown h2,
+.cell-markdown h3, .cell-markdown h4 {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+.cell-markdown p  { color: var(--text-primary); margin-bottom: var(--space-sm); }
+.cell-markdown li { color: var(--text-primary); }
+.cell-markdown strong, .cell-markdown b { color: var(--text-primary); }
+.cell-markdown code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-tertiary);
+  color: var(--color-accent);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+/* Notebook callout alert blocks (:::info / :::tip / :::warning etc.) */
+.alert-info, .alert-tip, .alert-warning, .alert-danger, .alert-success {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+  font-size: var(--text-body-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+.alert-info    { background: rgba(59,130,246,0.1);  border-left: 4px solid var(--color-info); }
+.alert-tip     { background: rgba(16,185,129,0.1);  border-left: 4px solid var(--color-success); }
+.alert-success { background: rgba(16,185,129,0.1);  border-left: 4px solid var(--color-success); }
+.alert-warning { background: rgba(245,158,11,0.1);  border-left: 4px solid var(--color-warning); }
+.alert-danger  { background: rgba(239,68,68,0.1);   border-left: 4px solid var(--color-error); }
+
+/* ---------- Structured Error Messages ---------- */
+.error-block {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid var(--color-error);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+  font-family: var(--font-mono);
+}
+.error-type {
+  font-weight: 700;
+  color: var(--color-error);
+  margin-bottom: var(--space-xs);
+}
+.error-message {
+  margin-bottom: var(--space-sm);
+}
+.error-traceback {
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.error-traceback:hover {
+  text-decoration: underline;
+}
+.error-traceback pre {
+  display: none;
+  margin-top: var(--space-sm);
+  background: var(--bg-primary);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+.error-traceback.open pre {
+  display: block;
+}
+
+/* ---------- Quiz & Dashboard Components (unchanged but using tokens) ---------- */
+.quiz-container {
+  margin-top: var(--space-md);
+}
+.q-card {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.opt-label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.opt-label-wrapper:hover {
+  background: var(--bg-primary);
+  border-color: var(--color-primary);
+}
+.submit-btn {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-base);
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+.submit-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- Dashboard Grid ---------- */
+.phase-block {
+  margin-bottom: var(--space-3xl);
+}
+.phase-header {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: var(--space-2xs);
+}
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+.day-card {
+  position: relative;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+/* ---------- Utilities ---------- */
+.hidden { display: none; }
+.text-center { text-align: center; }
+details.solution-details {
+  margin: var(--space-md) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+
+/* ==========================================
+   Assignments Tab – Proper Alignment & Spacing
+   ========================================== */
+
+/* Lists inside tab content (e.g., procedure steps) */
+.tab-content ul, .tab-content ol {
+    margin: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+    padding-left: var(--space-sm);
+}
+.tab-content li {
+    font-size: var(--text-body-base);
+    font-family: var(--font-sans);
+    line-height: var(--line-height-relaxed);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2xs);
+}
+
+/* Images inside tab content (if any) */
+.tab-content img {
+    display: block;
+    margin: var(--space-md) auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+/* Solution details – align properly under each task */
+details.solution-details {
+    margin: var(--space-md) 0 var(--space-lg) 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    clear: both;
+}
+details.solution-details summary {
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    list-style: none;
+    transition: background 0.2s;
+}
+details.solution-details summary::-webkit-details-marker {
+    display: none;
+}
+details.solution-details summary:hover {
+    background: var(--bg-surface-hover);
+}
+details.solution-details summary::before {
+    content: "▶ ";
+    display: inline-block;
+    transition: transform 0.2s;
+}
+details.solution-details[open] summary::before {
+    transform: rotate(90deg);
+}
+details.solution-details .solution-content {
+    padding: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-primary);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    /* Explicit resets so hljs stylesheet cannot bleed color into this box */
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-base);
+    line-height: var(--line-height-relaxed);
+}
+
+/* All text children in solution box get correct colors */
+.solution-content h1,
+.solution-content h2,
+.solution-content h3,
+.solution-content h4,
+.solution-content h5,
+.solution-content h6 {
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: var(--space-2xs);
+}
+.solution-content p {
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    margin-bottom: var(--space-sm);
+}
+.solution-content li {
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-base);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-2xs);
+}
+.solution-content ul,
+.solution-content ol {
+    margin: var(--space-xs) 0 var(--space-sm) var(--space-lg);
+    padding-left: var(--space-sm);
+}
+.solution-content strong,
+.solution-content b {
+    color: var(--text-primary);
+}
+.solution-content code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-tertiary);
+    color: var(--color-accent);
+    padding: 0.2em 0.4em;
+    border-radius: var(--radius-sm);
+}
+.solution-content pre {
+    margin: var(--space-sm) 0;
+    background: var(--syntax-bg);
+    color: var(--syntax-text);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-code-base);
+}
+.solution-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-family: var(--font-mono);
+}
+
+/* Ensure task headings and solution details are not overlapping */
+.tab-content h2 + details.solution-details,
+.tab-content h2 + p + details.solution-details {
+    margin-top: var(--space-sm);
+}
+
+/* ==========================================================================
+   PATCH 1 — Typography & Visual Hierarchy Fix
+   Problem: hljs base16/default.min.css sets color on the <body> element,
+   bleeding washed-out grays into all markdown content. The fix uses a
+   higher-specificity scope (.content-body) and a dedicated reset layer
+   so every token maps to a design-system variable, not a browser default.
+   ========================================================================== */
+
+/* ── 1. Scoped content reset ─────────────────────────────────────────────── */
+/* All tab-content panels share this reset. This beats the hljs body reset
+   because it is a class selector (0,1,0) applied to every panel div.       */
+.content-body,
+.tab-content {
+  /* Force design-system color — never a browser or hljs default */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-base);          /* 16px */
+  line-height: var(--line-height-relaxed);   /* 1.6  */
+  /* Prevent hljs's background bleed on the panel itself */
+  background: transparent;
+}
+
+/* ── 2. Heading scale — explicit rem values, never em chains ─────────────── */
+/* Each level matches the design-token scale defined in styles.css.
+   The `!important` here is surgical: it only targets the heading elements
+   inside .content-body, which is the exact scope that hljs corrupts.       */
+.content-body h1,
+.tab-content h1 {
+  font-size: 2.25rem !important;   /* 36px — slightly below hero, still bold */
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.content-body h2,
+.tab-content h2 {
+  font-size: 1.5rem !important;    /* 24px */
+  font-weight: 650 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  clear: both;
+}
+
+.content-body h3,
+.tab-content h3 {
+  font-size: 1.2rem !important;    /* ~19px */
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  /* No border — third level is structural, not sectional */
+}
+
+.content-body h4,
+.tab-content h4 {
+  font-size: 1.05rem !important;   /* 17px */
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.4;
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.content-body h5,
+.tab-content h5 {
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.content-body h6,
+.tab-content h6 {
+  font-size: 0.875rem !important;  /* 14px */
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── 3. Body copy ────────────────────────────────────────────────────────── */
+.content-body p,
+.tab-content p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary) !important;
+  margin-bottom: 1rem;
+  max-width: 72ch;   /* Optimal reading measure */
+}
+
+/* Ensure strong/em don't pick up hljs colours */
+.content-body strong,
+.content-body b,
+.tab-content strong,
+.tab-content b {
+  font-weight: 650;
+  color: var(--text-primary) !important;
+}
+
+.content-body em,
+.tab-content em {
+  color: var(--text-primary) !important;
+  font-style: italic;
+}
+
+/* ── 4. Lists — proper indentation, consistent rhythm ────────────────────── */
+.content-body ul,
+.content-body ol,
+.tab-content ul,
+.tab-content ol {
+  margin: 0.625rem 0 1rem 0;
+  padding-left: 1.5rem;
+  color: var(--text-primary) !important;
+}
+
+.content-body li,
+.tab-content li {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.3rem;
+}
+
+/* Nested lists */
+.content-body li > ul,
+.content-body li > ol,
+.tab-content li > ul,
+.tab-content li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── 5. Inline code — must not inherit hljs .hljs background ─────────────── */
+.content-body code:not(pre code),
+.tab-content code:not(pre code) {
+  font-family: var(--font-mono) !important;
+  font-size: 0.875em;
+  background: var(--bg-tertiary) !important;
+  color: var(--color-accent) !important;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  /* Prevent hljs rules from reaching inside */
+  white-space: nowrap;
+}
+
+/* ── 6. Block code / pre ─────────────────────────────────────────────────── */
+.content-body pre,
+.tab-content pre {
+  background: var(--syntax-bg) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  /* The key: reset color here so hljs tokens layer on top cleanly */
+  color: var(--syntax-text);
+}
+
+.content-body pre code,
+.tab-content pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  white-space: pre;
+}
+
+/* ── 7. Links ────────────────────────────────────────────────────────────── */
+.content-body a,
+.tab-content a {
+  color: var(--color-primary) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.content-body a:hover,
+.tab-content a:hover {
+  border-bottom-color: var(--color-primary);
+}
+
+/* ── 8. Blockquote ───────────────────────────────────────────────────────── */
+.content-body blockquote,
+.tab-content blockquote {
+  border-left: 3px solid var(--color-primary);
+  background: var(--bg-secondary);
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary) !important;
+  font-style: italic;
+}
+
+.content-body blockquote p,
+.tab-content blockquote p {
+  color: var(--text-secondary) !important;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+/* ── 9. Tables ───────────────────────────────────────────────────────────── */
+.content-body table,
+.tab-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  display: table;   /* Override the old `display: block` that broke border-radius */
+}
+
+.content-body th,
+.tab-content th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 2px solid var(--border-subtle);
+  text-align: left;
+}
+
+.content-body td,
+.tab-content td {
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary) !important;
+  vertical-align: top;
+}
+
+.content-body tr:last-child td,
+.tab-content tr:last-child td {
+  border-bottom: none;
+}
+
+.content-body tr:nth-child(even) td,
+.tab-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--bg-secondary) 60%, transparent);
+}
+
+/* ── 10. Horizontal rule ─────────────────────────────────────────────────── */
+.content-body hr,
+.tab-content hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2rem 0;
+}
+
+/* ── 11. Dark-mode text inversion guard ──────────────────────────────────── */
+/* hljs sets `color: inherit` on many tokens in dark mode, which can collide
+   with our light-mode token values. This block ensures --text-primary is
+   always the correct dark-theme value when [data-theme="dark"] is set.     */
+[data-theme="dark"] .content-body,
+[data-theme="dark"] .tab-content,
+[data-theme="amoled"] .content-body,
+[data-theme="amoled"] .tab-content,
+[data-theme="high-contrast"] .content-body,
+[data-theme="high-contrast"] .tab-content {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .content-body h1,
+[data-theme="dark"] .content-body h2,
+[data-theme="dark"] .content-body h3,
+[data-theme="dark"] .content-body h4,
+[data-theme="dark"] .content-body h5,
+[data-theme="dark"] .content-body h6,
+[data-theme="dark"] .tab-content h1,
+[data-theme="dark"] .tab-content h2,
+[data-theme="dark"] .tab-content h3,
+[data-theme="dark"] .tab-content h4,
+[data-theme="dark"] .tab-content h5,
+[data-theme="dark"] .tab-content h6,
+[data-theme="amoled"] .content-body h1,
+[data-theme="amoled"] .content-body h2,
+[data-theme="amoled"] .content-body h3,
+[data-theme="amoled"] .tab-content h1,
+[data-theme="amoled"] .tab-content h2,
+[data-theme="amoled"] .tab-content h3,
+[data-theme="high-contrast"] .content-body h1,
+[data-theme="high-contrast"] .content-body h2,
+[data-theme="high-contrast"] .content-body h3,
+[data-theme="high-contrast"] .tab-content h1,
+[data-theme="high-contrast"] .tab-content h2,
+[data-theme="high-contrast"] .tab-content h3 {
+  color: var(--text-primary) !important;
+}
+/* ==========================================================================
+   PATCH 2 — Diagram Styling & Asset Presentation
+   Problem: Images/SVGs have inconsistent borders; Mermaid diagrams are
+   rendered without padding; HTML comment text bleeds through as visible text.
+   ========================================================================== */
+
+/* ── 1. Suppress leaked HTML comment text ────────────────────────────────── */
+/* markdown-it with html:false converts <!-- --> to text nodes.
+   The build.js fix (in build-fix.js) strips them at render time.
+   This CSS rule is the browser-side safety net: any element whose
+   text content begins with `<!--` is a <p> wrapping the comment text.
+   We can't select by text content in CSS, so we hide the specific
+   patterns the build emits via the data-comment attribute added by
+   the JS post-processor below. This rule also hides Mermaid source hints. */
+[data-is-comment],
+.comment-node {
+  display: none !important;
+}
+
+/* ── 2. Unified image container ──────────────────────────────────────────── */
+.content-body img,
+.tab-content img,
+.markdown-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  /* Soft depth without heavy shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  /* Prevent layout shift during load */
+  background: var(--bg-secondary);
+}
+
+/* ── 3. Mermaid diagram container ────────────────────────────────────────── */
+pre.mermaid,
+.mermaid {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  padding: 1.5rem !important;
+  margin: 1.5rem auto !important;
+  overflow: auto;
+  text-align: center;
+  /* Cap width so large diagrams don't stretch the layout */
+  max-width: 900px;
+}
+
+/* Mermaid injects an SVG — ensure it is centered and bounded */
+.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* ── 4. SVG assets (e.g., architecture diagrams) ─────────────────────────── */
+.content-body svg:not(.mermaid svg),
+.tab-content svg:not(.mermaid svg) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── 5. Diagram caption (if a <p> immediately follows an img) ────────────── */
+.content-body img + p em,
+.tab-content img + p em {
+  display: block;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: -0.75rem;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+/* ── 6. Architecture card wrapper — used in architecture.md ─────────────── */
+/* Wrap diagrams in a `.diagram-card` div in your markdown for premium look */
+.diagram-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04), 0 0 0 1px var(--border-subtle) inset;
+}
+
+.diagram-card img,
+.diagram-card svg,
+.diagram-card .mermaid {
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.diagram-card figcaption {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+/* ── 7. Dark-mode diagram inversion ──────────────────────────────────────── */
+/* Mermaid renders with a white SVG background in neutral theme.
+   This filter darkens it in dark/amoled mode without re-rendering. */
+[data-theme="dark"] .mermaid svg,
+[data-theme="amoled"] .mermaid svg {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+[data-theme="high-contrast"] .mermaid svg {
+  filter: invert(0.85) hue-rotate(180deg) contrast(1.2);
+}
+
+/* ── 8. Responsive overflow for wide tables & diagrams ───────────────────── */
+.content-body .overflow-wrap,
+.tab-content .overflow-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+}
+/* ==========================================================================
+   PATCH 3 — Notebook Cell UI/UX Polish
+   Problem: Cells are raw <pre> blocks; Run buttons are utilitarian;
+   output areas are indistinguishable from code input.
+   ========================================================================== */
+
+/* ── 1. Notebook outer container ─────────────────────────────────────────── */
+.notebook-container,
+.notebook-cells {
+  display: flex;
+  flex-direction: column;
+  gap: 0;   /* Cells butt against each other — VS Code / Jupyter style */
+  max-width: 100%;
+  padding: 0;
+}
+
+/* ── 2. Individual cell wrapper ──────────────────────────────────────────── */
+.notebook-cell {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: var(--bg-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  /* Slight left accent for selected state (JS adds .active) */
+  border-left: 3px solid transparent;
+}
+
+/* First and last cells get rounded corners */
+.notebook-cell:first-child {
+  border-radius: 10px 10px 0 0;
+}
+.notebook-cell:last-child {
+  border-radius: 0 0 10px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* Adjacent cells share a border */
+.notebook-cell + .notebook-cell {
+  border-top: none;
+}
+
+/* Hover accent */
+.notebook-cell:hover {
+  border-left-color: var(--color-primary);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+/* ── 3. Cell type: markdown ──────────────────────────────────────────────── */
+.notebook-cell.markdown {
+  background: var(--bg-primary);
+}
+
+.notebook-cell.markdown .cell-markdown {
+  padding: 1rem 1.5rem;
+  /* Markdown cells inherit full design system typography */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* All standard markdown elements inside notebook cells */
+.notebook-cell.markdown .cell-markdown h1 { font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin-top: 1rem; margin-bottom: 0.5rem; border-bottom: 2px solid var(--border-subtle); padding-bottom: 0.3rem; }
+.notebook-cell.markdown .cell-markdown h2 { font-size: 1.3rem;  font-weight: 650; color: var(--text-primary); margin-top: 0.875rem; margin-bottom: 0.375rem; }
+.notebook-cell.markdown .cell-markdown h3 { font-size: 1.1rem;  font-weight: 600; color: var(--text-primary); margin-top: 0.75rem; margin-bottom: 0.25rem; }
+.notebook-cell.markdown .cell-markdown p  { color: var(--text-primary); margin-bottom: 0.625rem; }
+.notebook-cell.markdown .cell-markdown li { color: var(--text-primary); line-height: 1.6; }
+.notebook-cell.markdown .cell-markdown strong { color: var(--text-primary); font-weight: 650; }
+
+/* Callout alerts inside markdown cells */
+.notebook-cell .alert-info,
+.notebook-cell .alert-tip,
+.notebook-cell .alert-warning,
+.notebook-cell .alert-danger,
+.notebook-cell .alert-success {
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+/* ── 4. Cell type: code ──────────────────────────────────────────────────── */
+.notebook-cell.code {
+  /* Code cells get a subtly different background so they read as "active" */
+  background: var(--bg-primary);
+}
+
+/* Toolbar row above the code */
+.notebook-cell.code .cell-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.375rem 0.75rem 0.375rem 1rem;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+  /* Tiny label showing cell type */
+}
+
+/* Cell-type label  */
+.notebook-cell.code .cell-code-header::before {
+  content: "Python";
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── 5. Run button — glassmorphic style ──────────────────────────────────── */
+.run-cell-btn {
+  /* Base */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--color-primary);
+  cursor: pointer;
+  /* Glass shimmer */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  /* Micro shadow */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border-subtle) inset;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s, color 0.15s;
+  white-space: nowrap;
+}
+
+/* Run ▶ icon via pseudo-element so we don't need an icon library */
+.run-cell-btn::before {
+  content: "▶";
+  font-size: 0.625rem;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+
+.run-cell-btn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.25), 0 1px 3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.run-cell-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Running state — set via JS: btn.classList.add('running') */
+.run-cell-btn.running {
+  background: var(--color-warning);
+  border-color: var(--color-warning);
+  color: #000;
+  pointer-events: none;
+  animation: btn-pulse 1s infinite;
+}
+.run-cell-btn.running::before {
+  content: "⏸";
+}
+
+@keyframes btn-pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Success state */
+.run-cell-btn.done {
+  background: color-mix(in srgb, var(--color-success) 15%, transparent);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.run-cell-btn.done::before {
+  content: "✓";
+}
+
+/* ── 6. Code input area ──────────────────────────────────────────────────── */
+.notebook-cell.code pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--syntax-bg);
+  border: none;
+  border-radius: 0;
+  overflow-x: auto;
+  /* Scrollbar matches theme */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.notebook-cell.code code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  background: transparent;
+  color: var(--syntax-text);
+  display: block;
+  white-space: pre;
+}
+
+/* ── 7. Cell output area ─────────────────────────────────────────────────── */
+/*  Key design decision: use a LEFT border accent + slightly different
+    background so the output is visually distinct from the input.           */
+.cell-output {
+  position: relative;
+  padding: 0.75rem 1.25rem 0.75rem 1.5rem;
+  background: var(--bg-secondary);
+  border-top: 1px dashed var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  /* Left accent — output channel colour */
+  border-left: 3px solid var(--color-info);
+  margin: 0;
+  min-height: 2.5rem;
+  /* Label */
+}
+
+/* "Out:" label */
+.cell-output::before {
+  content: "Out";
+  position: absolute;
+  top: 0.5rem;
+  left: -2.5rem;
+  font-size: 0.625rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-info);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  opacity: 0.7;
+}
+
+/* Empty output — hide it entirely */
+.cell-output:empty {
+  display: none;
+}
+
+/* Running state */
+.cell-output.running {
+  border-left-color: var(--color-warning);
+  animation: output-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes output-pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Error state */
+.cell-output.error {
+  border-left-color: var(--color-error);
+  color: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 6%, var(--bg-secondary));
+}
+
+/* ── 8. Notebook status bar ──────────────────────────────────────────────── */
+.notebook-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px 8px 0 0;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  border-bottom: none;
+  /* Status indicator dot */
+}
+
+.notebook-status:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ── 9. Pyodide sandbox warning banner ───────────────────────────────────── */
+/* Added by the Python wrapper when running in browser mode */
+.sandbox-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.625rem 1rem;
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--bg-secondary));
+  border-left: 3px solid var(--color-warning);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.sandbox-notice::before {
+  content: "⚠";
+  color: var(--color-warning);
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+/* ── 10. Accessibility: focus ring on Run button ─────────────────────────── */
+.run-cell-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PATCH 5 — Code Block Visibility Nuclear Fix
+   Root cause: hljs base16/default.min.css sets color:#000000 on .hljs which
+   overrides ALL our token colors in dark/amoled/high-contrast themes.
+   These rules use the highest specificity short of !important to win.
+   ========================================================================== */
+
+/* ── Force code text visible in all themes ───────────────────────────────── */
+.tab-content pre,
+.tab-content pre code,
+.content-body pre,
+.content-body pre code,
+.solution-content pre,
+.solution-content pre code,
+.hljs {
+  color: var(--syntax-text) !important;
+  background: var(--syntax-bg) !important;
+}
+
+/* Re-assert all hljs token colors with max specificity */
+.tab-content .hljs-keyword,
+.content-body .hljs-keyword,
+.solution-content .hljs-keyword,
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name, .hljs-tag {
+  color: var(--syntax-keyword) !important;
+}
+
+.tab-content .hljs-function,
+.content-body .hljs-function,
+.hljs-function, .hljs-title, .hljs-attr,
+.hljs-title.class_, .hljs-title.function_ {
+  color: var(--syntax-function) !important;
+}
+
+.tab-content .hljs-string,
+.content-body .hljs-string,
+.hljs-string, .hljs-doctag, .hljs-template-tag,
+.hljs-template-variable, .hljs-addition {
+  color: var(--syntax-string) !important;
+}
+
+.tab-content .hljs-comment,
+.content-body .hljs-comment,
+.hljs-comment, .hljs-meta, .hljs-quote {
+  color: var(--syntax-comment) !important;
+  font-style: italic;
+}
+
+.tab-content .hljs-variable,
+.content-body .hljs-variable,
+.hljs-variable, .hljs-number, .hljs-literal,
+.hljs-type, .hljs-params, .hljs-symbol,
+.hljs-bullet, .hljs-link, .hljs-deletion {
+  color: var(--syntax-variable) !important;
+}
+
+/* ── Commands tab: ensure pre/code inside .tab-content is always readable ── */
+[data-theme="dark"] .tab-content pre,
+[data-theme="amoled"] .tab-content pre,
+[data-theme="high-contrast"] .tab-content pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .tab-content pre code,
+[data-theme="amoled"] .tab-content pre code,
+[data-theme="high-contrast"] .tab-content pre code {
+  color: var(--syntax-text) !important;
+  background: transparent !important;
+}
+
+/* ── Light mode: prevent white-on-white ─────────────────────────────────── */
+[data-theme="light"] .tab-content pre,
+[data-theme="light"] .content-body pre {
+  background: var(--syntax-bg) !important;  /* #F6F8FA */
+  color: var(--syntax-text) !important;     /* #24292E */
+}
+
+[data-theme="light"] .tab-content pre code,
+[data-theme="light"] .content-body pre code {
+  color: var(--syntax-text) !important;
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   PATCH 6 — Solution Content Typography Containment
+   Root cause: solution .md files have H1/H2 headings that render at full
+   page-heading scale inside the <details> box, breaking visual hierarchy.
+   These rules reduce solution headings to card-level scale.
+   ========================================================================== */
+
+/* ── Contain solution headings inside the details box ────────────────────── */
+details.solution-details .solution-content h1 {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0.375rem !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.625rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+details.solution-details .solution-content h2 {
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  border-bottom: none !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.375rem !important;
+  padding-bottom: 0 !important;
+}
+
+details.solution-details .solution-content h3 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+details.solution-details .solution-content h4 {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* ── Remove the YAML frontmatter heading that renders as visible H1 ───────── */
+/* The first H1 in a solution is always the YAML title re-rendered as heading */
+/* We cannot target "first h1" in CSS safely, so we scale all h1s down above  */
+
+/* ── Solution code blocks inherit correct syntax colors ──────────────────── */
+details.solution-details .solution-content pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.875rem 1rem !important;
+  margin: 0.625rem 0 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  overflow-x: auto !important;
+}
+
+details.solution-details .solution-content pre code {
+  background: transparent !important;
+  color: var(--syntax-text) !important;
+  font-family: var(--font-mono) !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* ── Solution paragraphs: comfortable reading size ───────────────────────── */
+details.solution-details .solution-content p {
+  font-size: 0.875rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.625rem !important;
+  max-width: none !important;
+}
+
+/* ── Solution lists ───────────────────────────────────────────────────────── */
+details.solution-details .solution-content ul,
+details.solution-details .solution-content ol {
+  font-size: 0.875rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-primary) !important;
+  margin: 0.375rem 0 0.625rem 1.25rem !important;
+  padding-left: 0.5rem !important;
+}
+
+details.solution-details .solution-content li {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.2rem !important;
+}
+
+/* ── Prevent solution details from overflowing its card ─────────────────── */
+details.solution-details {
+  overflow: hidden;
+}
+
+details.solution-details[open] {
+  overflow: visible;
+}
+
+/* ── Task heading styling — make assignments look card-like ─────────────── */
+/* The assignments.md h2 "Task N:" gets the solution injected after it.
+   Style the h2 as a section divider so tasks feel separated.             */
+#tab-assignments h2 {
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.625rem 1rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.5rem !important;
+  border-bottom: none !important;
+}
+
+/* First task heading needs no top margin */
+#tab-assignments h2:first-child {
+  margin-top: 0 !important;
+}
+
+/* Labels like "Level:", "Objective:", "Procedure:" — de-emphasize */
+#tab-assignments h3 {
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  color: var(--text-secondary) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.25rem !important;
+  border-bottom: none !important;
+}
+
+/* Assignment body text */
+#tab-assignments p {
+  font-size: 0.875rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.5rem !important;
+  max-width: none !important;
+}
+
+/* Assignment list items */
+#tab-assignments li {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   COMPREHENSIVE FIX — All missing classes + layout/visibility corrections
+   Root causes addressed:
+   1. page-header, page-title, metadata-badge, user-badge — undefined → add
+   2. lesson-content, info-placeholder, quiz-header — undefined → add
+   3. day-title, day-meta, lock-icon, check-icon — undefined → add
+   4. capstone-section, capstone-form, ai-console, results-grid, score-card,
+      feedback-box — undefined → add
+   5. Commands tab pre blocks invisible → content-body p max-width:72ch
+      bleeds into pre siblings; fix with explicit none on pre
+   6. Architecture images stretch uncontained → add constrained image grid
+   7. Solution box font inconsistency → unify with single cascade scope
+   ========================================================================== */
+
+/* ── 1. Page header (day template) ──────────────────────────────────────── */
+.page-header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.metadata-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  margin-bottom: var(--space-sm);
+}
+
+.page-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+/* ── 2. Lesson content wrapper ───────────────────────────────────────────── */
+.lesson-content {
+  /* Just a pass-through — styling comes from .tab-content children */
+}
+
+/* ── 3. User badge (top nav) ─────────────────────────────────────────────── */
+.user-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
+  padding: 3px 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+/* ── 4. Info / placeholder states ────────────────────────────────────────── */
+.info-placeholder,
+p.info-placeholder {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: var(--space-lg) 0;
+  text-align: center;
+}
+
+.error-placeholder,
+p.error-placeholder {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-error);
+  padding: var(--space-md);
+  background: rgba(239,68,68,0.06);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+}
+
+/* ── 5. Quiz header ──────────────────────────────────────────────────────── */
+.quiz-header {
+  margin-bottom: var(--space-lg);
+}
+.quiz-header h2 {
+  font-size: var(--text-h3) !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  border-bottom: none !important;
+  margin-bottom: var(--space-xs) !important;
+  padding-bottom: 0 !important;
+}
+.quiz-header p {
+  color: var(--text-secondary) !important;
+  font-size: var(--text-body-sm) !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* ── 6. Quiz option feedback ─────────────────────────────────────────────── */
+.opt-label-wrapper.is-correct {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+}
+.opt-label-wrapper.is-wrong {
+  background: rgba(239, 68, 68, 0.10) !important;
+  border-color: var(--color-error) !important;
+  color: var(--color-error) !important;
+}
+.explanation-box {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--color-info);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ── 7. Day card internals (dashboard) ───────────────────────────────────── */
+.day-title {
+  font-size: var(--text-body-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1.35;
+}
+
+.day-meta {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.lock-icon,
+.check-icon {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  font-size: 1rem;
+}
+.check-icon {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.day-card.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: all;
+}
+
+/* ── 8. Capstone section (index) ─────────────────────────────────────────── */
+.capstone-section {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.capstone-section h2 {
+  font-size: var(--text-h2) !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: var(--space-sm) !important;
+  border-bottom: none !important;
+}
+
+.capstone-form {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.repo-input {
+  flex: 1;
+  min-width: 280px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.repo-input:focus {
+  border-color: var(--color-primary);
+}
+
+.capstone-form .submit-btn {
+  width: auto;
+  padding: var(--space-xs) var(--space-lg);
+  white-space: nowrap;
+}
+
+/* AI review console */
+.ai-console {
+  margin-top: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.console-header {
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.status-loading {
+  padding: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  color: var(--color-warning);
+  animation: pulse 1s infinite;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+.score-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.score-label {
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.score-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+
+.feedback-box {
+  grid-column: 1 / -1;
+  padding: var(--space-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body-sm);
+  color: var(--text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Dashboard subtitle */
+.dashboard-subtitle {
+  font-size: var(--text-body-base);
+  color: var(--text-secondary) !important;
+  text-align: center;
+  margin-top: var(--space-xs);
+  max-width: none !important;
+}
+
+/* ==========================================================================
+   FIX: Commands tab — code blocks invisible
+   Root cause: .content-body p has max-width: 72ch which creates a stacking
+   context issue. More critically: the `pre` inside .content-body never gets
+   a proper width reset when the parent paragraph width is constrained.
+   The real fix is: pre must always be display:block; width:100%;
+   max-width:100%; overflow-x:auto — and NEVER inherit a narrow max-width.
+   ========================================================================== */
+
+/* Nuclear fix: pre blocks inside any tab panel are ALWAYS full-width code */
+.content-body pre,
+.tab-content pre,
+#tab-commands pre,
+#tab-architecture pre,
+#tab-debugging pre,
+#tab-readme pre,
+#tab-notes pre {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 2em !important;
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 1rem 1.25rem !important;
+  overflow-x: auto !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+  margin: 1rem 0 !important;
+  box-sizing: border-box !important;
+  /* Make sure no parent max-width bleeds in */
+  -webkit-box-sizing: border-box !important;
+}
+
+/* Code inside pre — always inherit and be transparent */
+.content-body pre code,
+.tab-content pre code,
+#tab-commands pre code,
+#tab-architecture pre code {
+  display: block !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: var(--font-mono) !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Remove the paragraph max-width constraint from pre's containing context */
+.content-body p,
+.tab-content p {
+  max-width: none !important;  /* 72ch was cutting off layout in commands tab */
+}
+
+/* ==========================================================================
+   FIX: Architecture tab — images layout
+   Root cause: Images inside architecture.md get display:block + margin:auto
+   but have no max-height cap, causing giant stretched images. We add a
+   contained figure-like layout with optional caption support.
+   ========================================================================== */
+
+#tab-architecture img,
+#tab-notes img {
+  display: block !important;
+  max-width: min(100%, 860px) !important;
+  max-height: 520px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: var(--space-xl) auto !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+  background: var(--bg-secondary) !important;
+  padding: var(--space-sm) !important;
+}
+
+/* Architecture section headings get an accent stripe */
+#tab-architecture h2 {
+  color: var(--color-primary) !important;
+  border-bottom: 2px solid var(--color-primary) !important;
+}
+
+#tab-architecture h3 {
+  color: var(--text-primary) !important;
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--space-sm) !important;
+}
+
+/* ==========================================================================
+   FIX: Solution box — font inconsistency
+   Root cause: multiple competing rules for .solution-content. Consolidate
+   into a single authoritative block.
+   ========================================================================== */
+
+details.solution-details {
+  margin: var(--space-md) 0 var(--space-xl) 0 !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-secondary) !important;
+  overflow: hidden !important;
+}
+
+details.solution-details[open] {
+  overflow: visible !important;
+}
+
+details.solution-details summary {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--space-xs) !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--text-body-sm) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-tertiary) !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  transition: background 0.15s !important;
+  border-radius: 0 !important;
+  user-select: none !important;
+}
+
+details.solution-details summary::-webkit-details-marker { display: none !important; }
+details.solution-details summary::marker { display: none !important; }
+
+details.solution-details summary::before {
+  content: "▶" !important;
+  font-size: 0.625rem !important;
+  display: inline-block !important;
+  transition: transform 0.2s !important;
+  color: var(--color-primary) !important;
+  flex-shrink: 0 !important;
+}
+
+details.solution-details[open] summary::before {
+  transform: rotate(90deg) !important;
+}
+
+details.solution-details summary:hover {
+  background: var(--bg-surface-hover) !important;
+}
+
+details.solution-details .solution-content {
+  /* Typography reset — canonical values, nothing from hljs can win */
+  padding: var(--space-lg) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+}
+
+/* All elements inside solution: de-escalated heading scale */
+details.solution-details .solution-content h1,
+details.solution-details .solution-content h2,
+details.solution-details .solution-content h3,
+details.solution-details .solution-content h4 {
+  font-family: var(--font-sans) !important;
+  color: var(--text-primary) !important;
+  margin-top: var(--space-md) !important;
+  margin-bottom: var(--space-xs) !important;
+}
+details.solution-details .solution-content h1 {
+  font-size: 1.05rem !important; font-weight: 700 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0.25rem !important; color: var(--color-primary) !important;
+}
+details.solution-details .solution-content h2 {
+  font-size: 0.9375rem !important; font-weight: 600 !important;
+  border-bottom: none !important; padding-bottom: 0 !important;
+}
+details.solution-details .solution-content h3 {
+  font-size: 0.875rem !important; font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+}
+details.solution-details .solution-content h4 {
+  font-size: 0.8125rem !important; font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+}
+
+details.solution-details .solution-content p {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.625rem !important;
+  max-width: none !important;
+  line-height: 1.65 !important;
+}
+
+details.solution-details .solution-content ul,
+details.solution-details .solution-content ol {
+  margin: 0.375rem 0 0.75rem 1.25rem !important;
+  padding-left: 0.5rem !important;
+}
+
+details.solution-details .solution-content li {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0.2rem !important;
+}
+
+details.solution-details .solution-content strong,
+details.solution-details .solution-content b {
+  color: var(--text-primary) !important;
+  font-weight: 650 !important;
+}
+
+details.solution-details .solution-content code:not(pre code) {
+  font-family: var(--font-mono) !important;
+  font-size: 0.84em !important;
+  background: var(--bg-tertiary) !important;
+  color: var(--color-accent) !important;
+  padding: 0.1em 0.35em !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+details.solution-details .solution-content pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.875rem 1rem !important;
+  margin: 0.75rem 0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+details.solution-details .solution-content pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-family: var(--font-mono) !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  white-space: pre !important;
+}
+
+/* Solution tables */
+details.solution-details .solution-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0.75rem 0 !important;
+  font-size: 0.8125rem !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden !important;
+  display: table !important;
+}
+details.solution-details .solution-content th {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 0.5rem 0.75rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  text-align: left !important;
+}
+details.solution-details .solution-content td {
+  padding: 0.4rem 0.75rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  vertical-align: top !important;
+}
+details.solution-details .solution-content tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ==========================================================================
+   FIX: Assignment tab — "Level:" / "Objective:" sub-labels + code
+   ========================================================================== */
+
+/* Assignments code blocks same as commands fix above */
+#tab-assignments pre {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.875rem 1rem !important;
+  overflow-x: auto !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  margin: 0.75rem 0 !important;
+}
+
+#tab-assignments pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-family: var(--font-mono) !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Reference lines in assignments (Reference: ...) */
+#tab-assignments p strong:first-child {
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   FIX: Notebook editable cell styles (supplements previous notebook patch)
+   ========================================================================== */
+
+/* Editable textarea */
+.cell-editor-wrap {
+  position: relative;
+  background: var(--syntax-bg);
+}
+
+.cell-editor {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--syntax-text);
+  background: var(--syntax-bg);
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  caret-color: var(--color-primary);
+  box-sizing: border-box;
+}
+
+.cell-editor:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--syntax-bg) 97%, var(--color-primary));
+}
+
+.cell-lang-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.cell-separator {
+  height: 0;
+  border: none;
+  border-top: 1px dashed var(--border-strong);
+  margin: 0 1rem;
+  opacity: 0.35;
+}
+
+/* Ctrl+Enter hint */
+.cell-editor-wrap::after {
+  content: 'Ctrl+Enter to run';
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.notebook-cell:focus-within .cell-editor-wrap::after { opacity: 0.5; }
+
+/* Notebook cell error output anatomy */
+.cell-error-type {
+  font-weight: 700;
+  color: var(--color-error);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-xs);
+}
+
+.cell-traceback {
+  margin-top: var(--space-xs);
+}
+
+.cell-traceback summary {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.cell-traceback summary::marker { display: none; }
+.cell-traceback summary::-webkit-details-marker { display: none; }
+
+.cell-traceback pre {
+  margin-top: var(--space-xs) !important;
+  padding: var(--space-sm) !important;
+  background: var(--bg-primary) !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border-subtle) !important;
+  white-space: pre-wrap !important;
+  font-size: 0.75rem !important;
+  color: var(--color-error) !important;
+  max-width: 100% !important;
+}
+
+/* ==========================================================================
+   FIX: completion section button layout
+   ========================================================================== */
+.completion-section {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--space-xl) 0 var(--space-lg);
+}
+
+.completion-section .submit-btn {
+  width: auto !important;
+  padding: var(--space-xs) var(--space-xl) !important;
+  background: var(--color-success) !important;
+  font-size: var(--text-body-sm) !important;
+}
+
+/* ============================================================================
+   PATCH 7 — Four-Bug Fix + Screenshot Double-Icon Elimination
+   Append this entire block to the bottom of styles.css.
+   ============================================================================ */
+
+/* ── 0. BUG FIX (screenshot): Kill CSS ::before that duplicates the DOM label
+        added by notebook.js (.cell-lang-label span).
+        Keep .run-cell-btn::before ALIVE — it's needed for running/done states.
+        Just neutralise the *default* state and move the icon into button text. */
+.notebook-cell.code .cell-code-header::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* ── 1. BUG 2: --text / --text2 theme-aware aliases ─────────────────────── */
+/* Single rule covers all themes because --text-primary is already theme-scoped */
+:root,
+[data-theme] {
+  --text:  var(--text-primary);
+  --text2: var(--text-secondary);
+}
+
+/* ── 2. BUG 2: .prose — the ONLY typography scope ───────────────────────── */
+/* All content regions wrap their markdown output in .prose.
+   Nothing inside .prose hard-codes a size — everything uses token-relative em.
+   This is the single source of truth that replaces the 6-patch cascade. */
+.prose {
+  color:        var(--text);
+  font-family:  var(--font-sans);
+  font-size:    1rem;           /* 16px base */
+  line-height:  1.65;
+}
+
+.prose h1 {
+  font-size: 1.75rem; font-weight: 700; color: var(--text);
+  letter-spacing: -0.03em; line-height: 1.2;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.375rem;
+  margin: 2rem 0 0.875rem;
+}
+.prose h2 {
+  font-size: 1.35rem; font-weight: 650; color: var(--text);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.25rem;
+  margin: 1.625rem 0 0.625rem;
+}
+.prose h3 {
+  font-size: 1.1rem; font-weight: 600; color: var(--text);
+  margin: 1.25rem 0 0.375rem;
+}
+.prose h4 {
+  font-size: 0.9375rem; font-weight: 600; color: var(--text2);
+  margin: 1rem 0 0.25rem;
+}
+.prose h5 {
+  font-size: 0.8125rem; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin: 0.875rem 0 0.25rem;
+}
+.prose p  { color: var(--text); margin-bottom: 0.875rem; max-width: none; }
+.prose ul,
+.prose ol { margin: 0.5rem 0 0.875rem 1.5rem; color: var(--text); }
+.prose li { color: var(--text); line-height: 1.65; margin-bottom: 0.25rem; }
+
+.prose strong, .prose b { color: var(--text); font-weight: 650; }
+.prose em  { color: var(--text); font-style: italic; }
+.prose a   { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+.prose a:hover { border-bottom-color: var(--color-primary); }
+
+.prose blockquote {
+  border-left: 3px solid var(--color-primary);
+  background: var(--bg-secondary);
+  padding: 0.625rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 6px 6px 0;
+  color: var(--text2);
+  font-style: italic;
+}
+.prose blockquote p { color: var(--text2); margin: 0; }
+
+.prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--bg-tertiary);
+  color: var(--color-accent);
+  padding: 0.1em 0.375em;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.prose pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0.875rem 0 1.25rem;
+}
+.prose pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  white-space: pre;
+}
+
+.prose table {
+  width: 100%; border-collapse: collapse;
+  margin: 1rem 0; font-size: 0.9rem;
+  border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden;
+  display: table;
+}
+.prose th {
+  background: var(--bg-tertiary); color: var(--text); font-weight: 600;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--border-subtle); text-align: left;
+}
+.prose td {
+  padding: 0.5rem 0.875rem; color: var(--text);
+  border-bottom: 1px solid var(--border-subtle); vertical-align: top;
+}
+.prose tr:last-child td { border-bottom: none; }
+
+.prose hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1.5rem 0; }
+
+/* ── 3. BUG 2: Lock .solution-body typography — 14px hard ceiling ─────────
+        The Patch 1 .content-body h1 rule sets 2.25rem !important which bleeds
+        into ANY .solution-content child because it matches .tab-content h1.
+        These rules use a longer specificity chain to win without global !important. */
+.solution-body,
+.solution-wrapper .solution-body,
+details.solution-details .solution-content {
+  /* Root lock — nothing inherits from page headings */
+  font-size:   0.875rem;   /* 14px */
+  line-height: 1.65;
+  color:       var(--text);
+  font-family: var(--font-sans);
+}
+
+/* Heading scale inside solution is card-level, not page-level */
+.solution-body h1,
+.solution-wrapper .solution-body h1,
+details.solution-details .solution-content h1 {
+  font-size: 1rem !important;           /* 16px max inside a card */
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0.25rem !important;
+  margin: 0.75rem 0 0.5rem !important;
+}
+.solution-body h2,
+.solution-wrapper .solution-body h2,
+details.solution-details .solution-content h2 {
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+  border-bottom: none !important;
+  margin: 0.75rem 0 0.375rem !important;
+}
+.solution-body h3,
+.solution-wrapper .solution-body h3,
+details.solution-details .solution-content h3 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--text2) !important;
+  margin: 0.625rem 0 0.25rem !important;
+}
+.solution-body h4,
+details.solution-details .solution-content h4 {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: var(--text2) !important;
+  margin: 0.5rem 0 0.2rem !important;
+}
+
+.solution-body p,
+.solution-wrapper .solution-body p,
+details.solution-details .solution-content p {
+  font-size: 0.875rem !important;
+  color: var(--text) !important;
+  margin-bottom: 0.5rem !important;
+  max-width: none !important;
+  line-height: 1.65 !important;
+}
+
+.solution-body li,
+.solution-wrapper .solution-body li,
+details.solution-details .solution-content li {
+  font-size: 0.875rem !important;
+  color: var(--text) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.solution-body strong,
+.solution-body b,
+details.solution-details .solution-content strong,
+details.solution-details .solution-content b {
+  color: var(--text) !important;
+  font-weight: 650 !important;
+}
+
+.solution-body pre,
+.solution-wrapper .solution-body pre,
+details.solution-details .solution-content pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 6px !important;
+  padding: 0.75rem 1rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  overflow-x: auto !important;
+  margin: 0.5rem 0 0.75rem !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.solution-body pre code,
+details.solution-details .solution-content pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* ── 4. BUG 1: Accordion components ─────────────────────────────────────── */
+
+/* --- Assignment card (wraps task heading + body + solution) --- */
+.assignment-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+  background: var(--bg-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.assignment-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--border-subtle));
+}
+
+.assignment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text);
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+  line-height: 1.4;
+  /* No border-bottom by default — card border handles separation */
+}
+.assignment-header:hover  { background: var(--bg-surface-hover); }
+.assignment-header:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+/* Chevron indicator */
+.assignment-header::after {
+  content: '›';
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--text2);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.assignment-card.open > .assignment-header::after {
+  transform: rotate(90deg);
+}
+.assignment-card.open > .assignment-header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Body (collapsed by default, open class reveals) */
+.assignment-body {
+  display: none;
+  padding: var(--space-lg);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.assignment-card.open > .assignment-body { display: block; }
+
+/* --- Solution toggle (inside .assignment-body) --- */
+.solution-wrapper {
+  margin: var(--space-md) 0 var(--space-xs);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  border-radius: 0;
+}
+.solution-toggle:hover { background: var(--bg-surface-hover); }
+.solution-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+.solution-toggle::before {
+  content: '▶';
+  font-size: 0.5625rem;
+  color: var(--color-primary);
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.solution-toggle.open::before { transform: rotate(90deg); }
+
+.solution-body {
+  display: none;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  /* Typography locked — 14px, var(--text) */
+  font-size:   0.875rem;
+  color:       var(--text);
+  line-height: 1.65;
+  font-family: var(--font-sans);
+}
+.solution-body.open { display: block; }
+
+/* --- Native <details> solution (build.js legacy output) --- */
+/* Ensure the old pattern also works while migrating */
+details.solution-details > summary {
+  /* Reset list styling that some browsers don't strip */
+  list-style: none;
+}
+details.solution-details > summary::-webkit-details-marker { display: none; }
+
+/* ── 5. BUG 4: .cmd-block — terminal-style command blocks ────────────────── */
+.cmd-block {
+  position: relative;
+  background: var(--syntax-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+  overflow: hidden;
+}
+
+/* Accent stripe at top — signals "this is a shell" */
+.cmd-block::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary)  0%,
+    var(--color-accent)  100%
+  );
+}
+
+.cmd-code {
+  padding: 0.875rem 1.25rem;
+  padding-right: 5.5rem;    /* breathing room so code never slides under Copy btn */
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--syntax-text);
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  tab-size: 4;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  z-index: 2;
+  line-height: 1.6;
+}
+.copy-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.copy-btn.copied {
+  background: var(--color-success);
+  color: #fff;
+  border-color: var(--color-success);
+}
+.copy-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Dark-theme scrollbar for cmd-code */
+[data-theme="dark"] .cmd-code,
+[data-theme="amoled"] .cmd-code {
+  scrollbar-color: var(--border-strong) transparent;
+}
+/* ============================================================================
+   PATCH 7 — Four-Bug Fix + Screenshot Double-Icon Elimination
+   Append this entire block to the bottom of styles.css.
+   ============================================================================ */
+
+/* ── 0. BUG FIX (screenshot): Kill CSS ::before that duplicates the DOM label
+        added by notebook.js (.cell-lang-label span).
+        Keep .run-cell-btn::before ALIVE — it's needed for running/done states.
+        Just neutralise the *default* state and move the icon into button text. */
+.notebook-cell.code .cell-code-header::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* ── 1. BUG 2: --text / --text2 theme-aware aliases ─────────────────────── */
+/* Single rule covers all themes because --text-primary is already theme-scoped */
+:root,
+[data-theme] {
+  --text:  var(--text-primary);
+  --text2: var(--text-secondary);
+}
+
+/* ── 2. BUG 2: .prose — the ONLY typography scope ───────────────────────── */
+/* All content regions wrap their markdown output in .prose.
+   Nothing inside .prose hard-codes a size — everything uses token-relative em.
+   This is the single source of truth that replaces the 6-patch cascade. */
+.prose {
+  color:        var(--text);
+  font-family:  var(--font-sans);
+  font-size:    1rem;           /* 16px base */
+  line-height:  1.65;
+}
+
+.prose h1 {
+  font-size: 1.75rem; font-weight: 700; color: var(--text);
+  letter-spacing: -0.03em; line-height: 1.2;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.375rem;
+  margin: 2rem 0 0.875rem;
+}
+.prose h2 {
+  font-size: 1.35rem; font-weight: 650; color: var(--text);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.25rem;
+  margin: 1.625rem 0 0.625rem;
+}
+.prose h3 {
+  font-size: 1.1rem; font-weight: 600; color: var(--text);
+  margin: 1.25rem 0 0.375rem;
+}
+.prose h4 {
+  font-size: 0.9375rem; font-weight: 600; color: var(--text2);
+  margin: 1rem 0 0.25rem;
+}
+.prose h5 {
+  font-size: 0.8125rem; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin: 0.875rem 0 0.25rem;
+}
+.prose p  { color: var(--text); margin-bottom: 0.875rem; max-width: none; }
+.prose ul,
+.prose ol { margin: 0.5rem 0 0.875rem 1.5rem; color: var(--text); }
+.prose li { color: var(--text); line-height: 1.65; margin-bottom: 0.25rem; }
+
+.prose strong, .prose b { color: var(--text); font-weight: 650; }
+.prose em  { color: var(--text); font-style: italic; }
+.prose a   { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+.prose a:hover { border-bottom-color: var(--color-primary); }
+
+.prose blockquote {
+  border-left: 3px solid var(--color-primary);
+  background: var(--bg-secondary);
+  padding: 0.625rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 6px 6px 0;
+  color: var(--text2);
+  font-style: italic;
+}
+.prose blockquote p { color: var(--text2); margin: 0; }
+
+.prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--bg-tertiary);
+  color: var(--color-accent);
+  padding: 0.1em 0.375em;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.prose pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0.875rem 0 1.25rem;
+}
+.prose pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  white-space: pre;
+}
+
+.prose table {
+  width: 100%; border-collapse: collapse;
+  margin: 1rem 0; font-size: 0.9rem;
+  border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden;
+  display: table;
+}
+.prose th {
+  background: var(--bg-tertiary); color: var(--text); font-weight: 600;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--border-subtle); text-align: left;
+}
+.prose td {
+  padding: 0.5rem 0.875rem; color: var(--text);
+  border-bottom: 1px solid var(--border-subtle); vertical-align: top;
+}
+.prose tr:last-child td { border-bottom: none; }
+
+.prose hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1.5rem 0; }
+
+/* ── 3. BUG 2: Lock .solution-body typography — 14px hard ceiling ─────────
+        The Patch 1 .content-body h1 rule sets 2.25rem !important which bleeds
+        into ANY .solution-content child because it matches .tab-content h1.
+        These rules use a longer specificity chain to win without global !important. */
+.solution-body,
+.solution-wrapper .solution-body,
+details.solution-details .solution-content {
+  /* Root lock — nothing inherits from page headings */
+  font-size:   0.875rem;   /* 14px */
+  line-height: 1.65;
+  color:       var(--text);
+  font-family: var(--font-sans);
+}
+
+/* Heading scale inside solution is card-level, not page-level */
+.solution-body h1,
+.solution-wrapper .solution-body h1,
+details.solution-details .solution-content h1 {
+  font-size: 1rem !important;           /* 16px max inside a card */
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0.25rem !important;
+  margin: 0.75rem 0 0.5rem !important;
+}
+.solution-body h2,
+.solution-wrapper .solution-body h2,
+details.solution-details .solution-content h2 {
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+  border-bottom: none !important;
+  margin: 0.75rem 0 0.375rem !important;
+}
+.solution-body h3,
+.solution-wrapper .solution-body h3,
+details.solution-details .solution-content h3 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--text2) !important;
+  margin: 0.625rem 0 0.25rem !important;
+}
+.solution-body h4,
+details.solution-details .solution-content h4 {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: var(--text2) !important;
+  margin: 0.5rem 0 0.2rem !important;
+}
+
+.solution-body p,
+.solution-wrapper .solution-body p,
+details.solution-details .solution-content p {
+  font-size: 0.875rem !important;
+  color: var(--text) !important;
+  margin-bottom: 0.5rem !important;
+  max-width: none !important;
+  line-height: 1.65 !important;
+}
+
+.solution-body li,
+.solution-wrapper .solution-body li,
+details.solution-details .solution-content li {
+  font-size: 0.875rem !important;
+  color: var(--text) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.solution-body strong,
+.solution-body b,
+details.solution-details .solution-content strong,
+details.solution-details .solution-content b {
+  color: var(--text) !important;
+  font-weight: 650 !important;
+}
+
+.solution-body pre,
+.solution-wrapper .solution-body pre,
+details.solution-details .solution-content pre {
+  background: var(--syntax-bg) !important;
+  color: var(--syntax-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 6px !important;
+  padding: 0.75rem 1rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  overflow-x: auto !important;
+  margin: 0.5rem 0 0.75rem !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.solution-body pre code,
+details.solution-details .solution-content pre code {
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* ── 4. BUG 1: Accordion components ─────────────────────────────────────── */
+
+/* --- Assignment card (wraps task heading + body + solution) --- */
+.assignment-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+  background: var(--bg-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.assignment-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--border-subtle));
+}
+
+.assignment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text);
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+  line-height: 1.4;
+  /* No border-bottom by default — card border handles separation */
+}
+.assignment-header:hover  { background: var(--bg-surface-hover); }
+.assignment-header:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+/* Chevron indicator */
+.assignment-header::after {
+  content: '›';
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--text2);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.assignment-card.open > .assignment-header::after {
+  transform: rotate(90deg);
+}
+.assignment-card.open > .assignment-header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Body (collapsed by default, open class reveals) */
+.assignment-body {
+  display: none;
+  padding: var(--space-lg);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.assignment-card.open > .assignment-body { display: block; }
+
+/* --- Solution toggle (inside .assignment-body) --- */
+.solution-wrapper {
+  margin: var(--space-md) 0 var(--space-xs);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  border-radius: 0;
+}
+.solution-toggle:hover { background: var(--bg-surface-hover); }
+.solution-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+.solution-toggle::before {
+  content: '▶';
+  font-size: 0.5625rem;
+  color: var(--color-primary);
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.solution-toggle.open::before { transform: rotate(90deg); }
+
+.solution-body {
+  display: none;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  /* Typography locked — 14px, var(--text) */
+  font-size:   0.875rem;
+  color:       var(--text);
+  line-height: 1.65;
+  font-family: var(--font-sans);
+}
+.solution-body.open { display: block; }
+
+/* --- Native <details> solution (build.js legacy output) --- */
+/* Ensure the old pattern also works while migrating */
+details.solution-details > summary {
+  /* Reset list styling that some browsers don't strip */
+  list-style: none;
+}
+details.solution-details > summary::-webkit-details-marker { display: none; }
+
+/* ── 5. BUG 4: .cmd-block — terminal-style command blocks ────────────────── */
+.cmd-block {
+  position: relative;
+  background: var(--syntax-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+  overflow: hidden;
+}
+
+/* Accent stripe at top — signals "this is a shell" */
+.cmd-block::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary)  0%,
+    var(--color-accent)  100%
+  );
+}
+
+.cmd-code {
+  padding: 0.875rem 1.25rem;
+  padding-right: 5.5rem;    /* breathing room so code never slides under Copy btn */
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--syntax-text);
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  tab-size: 4;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  z-index: 2;
+  line-height: 1.6;
+}
+.copy-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.copy-btn.copied {
+  background: var(--color-success);
+  color: #fff;
+  border-color: var(--color-success);
+}
+.copy-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Dark-theme scrollbar for cmd-code */
+[data-theme="dark"] .cmd-code,
+[data-theme="amoled"] .cmd-code {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ==========================================================================
+   PATCH 8 — Post-fence-fix consistency
+   The fence renderer in build.js now preserves code content. These rules
+   clean up the remaining edge cases the PDFs revealed.
+   ========================================================================== */
+
+/* ── 1. Hide truly-empty code blocks (stray "[" bracket artifacts) ──────────
+   An empty ```\n``` fence renders as <pre><code></code></pre>. Collapsing it
+   prevents the lone-bracket / empty-box artifacts seen between sections. */
+.prose pre:empty,
+.tab-content pre:empty,
+.cmd-block:has(.cmd-code:empty) {
+  display: none !important;
+}
+.cmd-code:empty {
+  display: none !important;
+}
+
+/* ── 2. .prose must NOT restyle .cmd-block internals ────────────────────────
+   The Commands/Debugging tabs now carry .prose for their headings + text.
+   .cmd-block is self-contained; make sure no .prose rule leaks in. */
+.prose .cmd-block {
+  margin: 1rem 0;
+}
+.prose .cmd-block .cmd-code {
+  /* Re-assert terminal styling; beat any .prose code rules */
+  font-family: var(--font-mono) !important;
+  font-size: 0.875rem !important;
+  background: transparent !important;
+  color: var(--syntax-text) !important;
+  border: none !important;
+  padding: 0.875rem 1.25rem !important;
+  padding-right: 5.5rem !important;
+  white-space: pre !important;
+  border-radius: 0 !important;
+}
+/* Kill the .prose inline-code chip styling inside cmd blocks */
+.prose .cmd-block code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  white-space: pre !important;
+}
+
+/* ── 3. Commands/Debugging tab heading rhythm ───────────────────────────────
+   commands.md uses ## headings between command blocks. With .prose now applied,
+   give them a consistent terminal-doc feel without the heavy page-h2 border. */
+#tab-commands h2,
+#tab-debugging h2 {
+  font-family: var(--font-mono) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0.3rem !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.625rem !important;
+  letter-spacing: 0 !important;
+}
+#tab-commands h2:first-child,
+#tab-debugging h2:first-child {
+  margin-top: 0 !important;
+}
+#tab-commands h1,
+#tab-debugging h1 {
+  font-family: var(--font-sans) !important;
+  font-size: 1.6rem !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+}
+
+/* ── 4. Copy button must never be clipped by .prose overflow ────────────────*/
+.prose .cmd-block { position: relative; overflow: visible; }

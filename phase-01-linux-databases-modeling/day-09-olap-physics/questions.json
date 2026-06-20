@@ -1,0 +1,72 @@
+[
+    {
+        "id": "olap_01",
+        "question": "What is the primary advantage of columnar storage for analytical queries?",
+        "options": ["Faster row insertion", "Only reads required columns, reducing I/O", "Supports transactions", "Uses B‑tree indexes"],
+        "correct": "Only reads required columns, reducing I/O",
+        "explanation": "Columnar storage reads only the columns referenced in the query, dramatically reducing disk I/O and memory usage."
+    },
+    {
+        "id": "olap_02",
+        "question": "Which compression method works best on sorted columns with repeated values?",
+        "options": ["Dictionary encoding", "Run‑length encoding", "Zstandard", "Snappy"],
+        "correct": "Run‑length encoding",
+        "explanation": "Run‑length encoding compresses sequences of identical values into a pair (value, count). Works well on sorted data."
+    },
+    {
+        "id": "olap_03",
+        "question": "What does MPP stand for?",
+        "options": ["Massively Parallel Processing", "Multi‑Purpose Processor", "Mainframe Parallel Protocol", "Massive Page Pool"],
+        "correct": "Massively Parallel Processing",
+        "explanation": "MPP distributes data and query execution across many nodes to achieve linear scalability."
+    },
+    {
+        "id": "olap_04",
+        "question": "What is a zone map in columnar storage?",
+        "options": ["An index that stores min/max per row group", "A compression dictionary", "A replication factor", "A partitioning key"],
+        "correct": "An index that stores min/max per row group",
+        "explanation": "Zone maps allow skipping entire row groups if the filter condition cannot match any value in the range."
+    },
+    {
+        "id": "olap_05",
+        "question": "Why is tuple‑at‑a‑time execution less efficient than vectorised?",
+        "options": ["It uses more memory", "It incurs high function call overhead per row", "It cannot use indexes", "It only works on row stores"],
+        "correct": "It incurs high function call overhead per row",
+        "explanation": "Processing one row at a time means many function calls, whereas vectorised processes batches, reducing overhead and enabling SIMD."
+    },
+    {
+        "id": "olap_06",
+        "question": "Which file format is columnar and widely used in data lakes?",
+        "options": ["CSV", "JSON", "Parquet", "XML"],
+        "correct": "Parquet",
+        "explanation": "Parquet is a columnar storage format designed for efficient compression and scanning, commonly used in data lakes."
+    },
+    {
+        "id": "olap_07",
+        "question": "What is the purpose of partition pruning in MPP databases?",
+        "options": ["To skip reading entire partitions that don't match the filter", "To compress data", "To replicate data", "To balance writes"],
+        "correct": "To skip reading entire partitions that don't match the filter",
+        "explanation": "If a table is partitioned by date, a query with `WHERE date = '2024-01-01'` only reads that partition, ignoring others."
+    },
+    {
+        "id": "olap_08",
+        "question": "Which is a typical OLTP workload?",
+        "options": ["Daily sales aggregation", "Real‑time dashboard", "Bank transaction processing", "Machine learning training"],
+        "correct": "Bank transaction processing",
+        "explanation": "OLTP workloads involve many small, concurrent transactions (e.g., withdrawals, deposits) requiring low latency and ACID."
+    },
+    {
+        "id": "olap_09",
+        "question": "What is data skew in an MPP system?",
+        "options": ["Uneven distribution of data across nodes", "Compression error", "Index corruption", "Network partition"],
+        "correct": "Uneven distribution of data across nodes",
+        "explanation": "Skew causes some nodes to process much more data than others, creating a straggler that slows the entire query."
+    },
+    {
+        "id": "olap_10",
+        "question": "Which tool can query Parquet files directly without loading into a database?",
+        "options": ["DuckDB", "PostgreSQL", "MySQL", "SQLite"],
+        "correct": "DuckDB",
+        "explanation": "DuckDB is an embedded columnar database that can read Parquet files natively and run SQL on them."
+    }
+]

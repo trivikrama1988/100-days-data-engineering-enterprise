@@ -1,0 +1,29 @@
+{
+    "title": "Replication Models & High Availability",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "replication",
+        "ha",
+        "logical-replication",
+        "physical-replication",
+        "postgresql",
+        "mysql"
+    ],
+    "prerequisites": [
+        "day-05-transaction-logs",
+        "basic-networking"
+    ],
+    "learning_objectives": [
+        "Differentiate physical (streaming) replication from logical replication",
+        "Set up a streaming replica and monitor replay lag",
+        "Create and manage replication slots to prevent WAL accumulation",
+        "Perform manual failover using pg_promote",
+        "Configure synchronous replication for zero data loss",
+        "Use logical replication for selective table replication and version upgrades",
+        "Troubleshoot replication lag caused by long transactions or network",
+        "Implement connection pooling with failover awareness (PgBouncer, HAProxy)"
+    ],
+    "last_updated": "2026-05-31T10:00:00Z"
+}

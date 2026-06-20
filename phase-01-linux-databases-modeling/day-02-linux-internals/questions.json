@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q02-001",
+    "question": "What happens to a producer process when it calls write() on a pipe whose ring buffer is completely full?",
+    "options": [
+      "The write() call returns immediately with errno set to EAGAIN",
+      "The kernel silently drops the oldest page from the buffer to make space",
+      "The producing process is put to sleep on the pipe's wr_wait queue until a reader drains a page",
+      "The kernel automatically doubles the pipe buffer size using fcntl(F_SETPIPE_SZ)"
+    ],
+    "correct": "The producing process is put to sleep on the pipe's wr_wait queue until a reader drains a page",
+    "explanation": "When nrbufs == buffers (ring full), pipe_write() adds the producer to pipe_inode_info.wr_wait and puts it to sleep via wait_event_interruptible(). It is woken when a reader consumes a page and calls wake_up_interruptible(&pipe->wr_wait). This automatic backpressure prevents producers from outrunning consumers. EAGAIN is only returned when the write end is opened with O_NONBLOCK."
+  },
+  {
+    "id": "q02-002",
+    "question": "Which field in struct pipe_inode_info tracks the number of currently filled (unread) buffer slots?",
+    "options": [
+      "curbuf",
+      "nrbufs",
+      "buffers",
+      "writers"
+    ],
+    "correct": "nrbufs",
+    "explanation": "nrbufs is the count of filled, unconsumed pipe_buffer slots in the ring. When nrbufs == 0 the reader blocks on rd_wait (empty pipe). When nrbufs == buffers the writer blocks on wr_wait (full pipe). curbuf is the index of the next slot to be consumed; buffers is the total ring capacity (default 16 pages = 64 KB)."
+  },
+  {
+    "id": "q02-003",
+    "question": "The default Linux pipe buffer size is 64 KB. What is the maximum size a process can request via fcntl(F_SETPIPE_SZ)?",
+    "options": [
+      "256 KB",
+      "512 KB",
+      "1 MB",
+      "16 MB"
+    ],
+    "correct": "1 MB",
+    "explanation": "The kernel enforces an upper limit on pipe buffer size controlled by /proc/sys/fs/pipe-max-size, which defaults to 1 MB (1048576 bytes) on most Linux distributions. A process can call fcntl(pipefd, F_SETPIPE_SZ, size) to request a larger buffer up to this limit. Unprivileged processes cannot exceed pipe-max-size without CAP_SYS_RESOURCE. The default 64 KB (16 × 4 KB pages) is stored as 16 slots in pipe_inode_info.buffers."
+  },
+  {
+    "id": "q02-004",
+    "question": "In an awk program processing two files, the expression NR==FNR evaluates to true only while the first file is being processed. Why?",
+    "options": [
+      "NR is reset to 0 whenever a new file is opened",
+      "FNR resets to 1 at each new file while NR continues incrementing from the first file, so they diverge when the second file begins",
+      "awk processes files sequentially but shares a single record counter",
+      "FNR counts only non-empty records while NR counts all records"
+    ],
+    "correct": "FNR resets to 1 at each new file while NR continues incrementing from the first file, so they diverge when the second file begins",
+    "explanation": "NR (total records seen) increments continuously across all files. FNR (file-local record number) resets to 1 each time awk opens a new file. While the first file is being read, both NR and FNR start at 1 and advance together, so NR==FNR is true. The moment awk opens the second file, FNR resets to 1 while NR continues from where it left off, making NR > FNR. This idiom is the standard way to detect 'we are in the first file' without extra state."
+  },
+  {
+    "id": "q02-005",
+    "question": "What does sed's hold space provide that the pattern space does not?",
+    "options": [
+      "A faster regex engine that avoids backtracking",
+      "Persistent storage that survives the clearing of the pattern space at the start of each new input line",
+      "A second regex match buffer for capturing groups",
+      "Output buffering that reduces write() syscalls"
+    ],
+    "correct": "Persistent storage that survives the clearing of the pattern space at the start of each new input line",
+    "explanation": "The pattern space is cleared and replaced with the new input line at the start of each cycle. The hold space is NOT cleared between lines — it persists until explicitly modified with h (copy pattern to hold), H (append pattern to hold), g (copy hold to pattern), or G (append hold to pattern). This makes multi-line transformations possible: you can accumulate lines in the hold space across multiple input records and print the aggregated result at EOF."
+  },
+  {
+    "id": "q02-006",
+    "question": "The command grep -F 'ERROR' is typically faster than grep 'ERROR' on large inputs. What is the primary reason?",
+    "options": [
+      "-F enables multi-threaded scanning across multiple CPU cores",
+      "-F uses Boyer-Moore-Horspool on a fixed string, bypassing the NFA/DFA regex engine entirely",
+      "-F memory-maps the input file to avoid read() syscalls",
+      "-F pre-filters binary files automatically"
+    ],
+    "correct": "-F uses Boyer-Moore-Horspool on a fixed string, bypassing the NFA/DFA regex engine entirely",
+    "explanation": "Without -F, grep compiles the pattern as a regular expression and uses an NFA or DFA engine that inspects characters one at a time with state transitions. With -F, grep detects there are no metacharacters and switches to Boyer-Moore-Horspool, which reads the pattern right-to-left and uses a precomputed bad-character skip table to jump over large sections of input without examining every byte. The regex engine overhead is eliminated entirely. On modern CPUs, the fixed-string path is also amenable to SIMD (AVX2/SSE4.2 PCMPESTRI) acceleration."
+  },
+  {
+    "id": "q02-007",
+    "question": "Which grep flag suppresses filenames in the output when searching multiple files, making it safe to pipe results into awk for aggregation?",
+    "options": [
+      "-q",
+      "-l",
+      "-h",
+      "-s"
+    ],
+    "correct": "-h",
+    "explanation": "By default, grep prefixes each matching line with the filename when searching more than one file. -h (--no-filename) suppresses this prefix, so the output is just the matching lines. This is important when piping to awk or further processing where the filename prefix would corrupt field splitting. -q suppresses all output and exits as soon as a match is found. -l prints only filenames of matching files. -s suppresses error messages about unreadable files."
+  },
+  {
+    "id": "q02-008",
+    "question": "When using sort on a file larger than available RAM, it performs an external merge sort. Which flag specifies the directory for temporary sort files?",
+    "options": [
+      "--tmp-dir",
+      "-T",
+      "--spill-dir",
+      "--work-dir"
+    ],
+    "correct": "-T",
+    "explanation": "The -T directory (or --temporary-directory=DIR) flag tells GNU sort where to write its sorted run files when the input exceeds the in-memory buffer. In production, you want this on your fastest storage (NVMe SSD) to avoid the sort being I/O-bound on a slow HDD or network filesystem. Combine with --buffer-size=4G or -S 80% to allocate more memory before spilling. The default temp directory is $TMPDIR or /tmp."
+  },
+  {
+    "id": "q02-009",
+    "question": "A pipeline runs: cat bigfile.gz | zcat | awk '{count++} END{print count}'. The awk process exits early due to an error, but the overall pipeline exit code is 0. What is the most likely cause?",
+    "options": [
+      "awk always exits 0 regardless of errors",
+      "set -o pipefail is not active, so the pipeline exit code is that of the last stage (awk) which exited 0 before encountering the error",
+      "The shell ignores exit codes from processes connected by pipes",
+      "zcat masked the awk error by writing to stderr"
+    ],
+    "correct": "set -o pipefail is not active, so the pipeline exit code is that of the last stage (awk) which exited 0 before encountering the error",
+    "explanation": "Without set -o pipefail, bash sets $? to the exit code of the RIGHTMOST command in a pipeline. If awk exits 0 (either successfully or because it exited before any error, with the error surfacing later), the whole pipeline reports 0 even if cat or zcat failed. With set -o pipefail, bash returns the exit code of the rightmost command that exited with a non-zero status. For per-stage codes, examine the ${PIPESTATUS[@]} array immediately after the pipeline completes."
+  },
+  {
+    "id": "q02-010",
+    "question": "The command find /logs -name '*.log' | xargs grep -c 'ERROR' produces: 'grep: /logs/app error.log: No such file or directory'. What is the root cause?",
+    "options": [
+      "The file was deleted between find and grep executing",
+      "xargs splits on whitespace by default, treating the space in 'app error.log' as a delimiter, creating two separate arguments",
+      "grep does not support filenames with spaces",
+      "find outputs filenames without quoting, which grep cannot parse"
+    ],
+    "correct": "xargs splits on whitespace by default, treating the space in 'app error.log' as a delimiter, creating two separate arguments",
+    "explanation": "By default, xargs splits its input on any whitespace (spaces, tabs, newlines). The filename 'app error.log' on a single find output line becomes two xargs arguments: 'app' and 'error.log', neither of which exists as a file path. The fix is find -print0 | xargs -0: -print0 outputs NUL bytes (null/\\x00) as delimiters (the only character that cannot appear in a Linux filename), and -0 reads NUL-delimited input. This correctly handles filenames with spaces, tabs, newlines, quotes, and any other special characters."
+  },
+  {
+    "id": "q02-011",
+    "question": "You increase dd's block size from 512 bytes to 65536 bytes when writing a 100 MB file. Approximately how many fewer write() syscalls result?",
+    "options": [
+      "16× fewer (from ~200,000 to ~12,500)",
+      "128× fewer (from ~209,715 to ~1,638)",
+      "2× fewer (from ~209,715 to ~104,858)",
+      "The syscall count is unchanged — the kernel batches small writes automatically"
+    ],
+    "correct": "128× fewer (from ~209,715 to ~1,638)",
+    "explanation": "Syscall count = file_size / block_size. At 512 bytes: 100×1024×1024 / 512 ≈ 209,715 write() calls. At 65,536 bytes: 100×1024×1024 / 65,536 ≈ 1,638 write() calls. The ratio is 65,536/512 = 128. Each write() syscall requires a user→kernel mode transition (context switch), which costs 100–500 ns. Reducing from 200K to 1.6K syscalls saves approximately 20–100 ms of pure syscall overhead on a 100 MB transfer. The kernel does NOT automatically coalesce small pipe writes."
+  },
+  {
+    "id": "q02-012",
+    "question": "What architectural constraint forces splice() to use a pipe as an intermediary when copying between two regular files?",
+    "options": [
+      "Regular files do not support O_NONBLOCK, which splice() requires",
+      "The splice() syscall requires at least one file descriptor to be a pipe — it cannot connect two non-pipe fds directly",
+      "The kernel page cache cannot be shared between two regular file descriptors in the same operation",
+      "splice() is only available for network sockets, not regular files"
+    ],
+    "correct": "The splice() syscall requires at least one file descriptor to be a pipe — it cannot connect two non-pipe fds directly",
+    "explanation": "The Linux splice() syscall signature requires that at least one of fd_in or fd_out is a pipe file descriptor. This is a fundamental kernel implementation constraint: the pipe provides the staging area where page references can be remapped without copying bytes. For file-to-file zero-copy, the pattern is: splice(src_file → write_end_of_pipe) then splice(read_end_of_pipe → dst_file). For file-to-socket zero-copy, sendfile() can be used directly (which internally uses a similar mechanism)."
+  },
+  {
+    "id": "q02-013",
+    "question": "True or False: Setting set -o pipefail means the pipeline 'cat file | grep PATTERN | wc -l' will exit non-zero if grep finds no matches (exit code 1).",
+    "options": [
+      "True — pipefail reports the exit code of any non-zero stage",
+      "False — pipefail reports the rightmost non-zero stage, but grep's exit code 1 (no match) is treated as success in this context",
+      "True — but only if the file is larger than 64 KB",
+      "False — pipefail only applies to the first stage of a pipeline"
+    ],
+    "correct": "True — pipefail reports the exit code of any non-zero stage",
+    "explanation": "With set -o pipefail, bash returns the exit code of the rightmost command that exited with a non-zero status. grep exits 0 on match, 1 on no match, and 2 on error. If grep finds no matches (exit 1), pipefail causes the entire pipeline to exit 1, even though wc -l would have exited 0. In scripts that count occurrences (where zero matches is a valid result), you must handle this: use grep ... || true, or check ${PIPESTATUS[1]} explicitly to distinguish 'no match' (1) from 'error' (2)."
+  },
+  {
+    "id": "q02-014",
+    "question": "A named pipe (FIFO) created with mkfifo blocks on open() until both the reader and writer have connected. Which flag prevents this blocking?",
+    "options": [
+      "O_SYNC",
+      "O_NONBLOCK",
+      "O_DIRECT",
+      "O_CLOEXEC"
+    ],
+    "correct": "O_NONBLOCK",
+    "explanation": "By default, open() on a FIFO blocks until the other end is also opened (a reader blocks waiting for a writer, and vice versa). Passing O_NONBLOCK to open() makes it return immediately with ENXIO if no writer is connected (for a read open) or ENXIO is NOT returned but the open succeeds without a reader (for a write open, provided O_WRONLY|O_NONBLOCK). In production, background the writer (cmd > fifo &) or open both ends in the same process using two separate open() calls with O_NONBLOCK to avoid the deadlock."
+  },
+  {
+    "id": "q02-015",
+    "question": "True or False: GNU parallel's speedup over a serial for-loop is always proportional to the number of CPU cores when processing log files.",
+    "options": [
+      "True — more cores always means proportional speedup for any workload",
+      "False — disk I/O saturation, process fork overhead, and Amdahl's Law limit practical speedup below the theoretical core count",
+      "True — but only when files are stored on an SSD",
+      "False — parallel can never exceed 2× speedup due to kernel scheduling limits"
+    ],
+    "correct": "False — disk I/O saturation, process fork overhead, and Amdahl's Law limit practical speedup below the theoretical core count",
+    "explanation": "Speedup is limited by: (1) Disk I/O saturation: multiple parallel grep processes reading different files on a single disk create contention; HDDs are especially affected by head seeks. (2) Process fork overhead: launching N grep processes costs 10–50 ms each; for many small files this overhead dominates. (3) Amdahl's Law: the serial fraction (result aggregation, process management, pipe communication) caps maximum speedup regardless of core count. Typically, practical speedup is 2–6× even with 16 cores on an I/O-bound log-counting workload."
+  },
+  {
+    "id": "q02-016",
+    "question": "In a pipeline with set -o pipefail, what does the PIPESTATUS array contain after: cat file | grep PATTERN | sort | uniq",
+    "options": [
+      "A single integer representing the pipeline exit code",
+      "The exit codes of each stage in order: PIPESTATUS[0]=cat, [1]=grep, [2]=sort, [3]=uniq",
+      "The PIDs of each stage's process",
+      "PIPESTATUS is only populated when the pipeline fails"
+    ],
+    "correct": "The exit codes of each stage in order: PIPESTATUS[0]=cat, [1]=grep, [2]=sort, [3]=uniq",
+    "explanation": "In bash, ${PIPESTATUS[@]} is an array set after any pipeline completes. It contains the exit code of each stage in left-to-right order. For 'cat | grep | sort | uniq', PIPESTATUS[0] is cat's exit code, [1] is grep's, [2] is sort's, and [3] is uniq's. This lets you distinguish between stages: e.g., PIPESTATUS[1] == 1 means grep found no matches (not an error), while PIPESTATUS[1] == 2 means grep encountered a file error. PIPESTATUS is only available immediately after the pipeline — the next command will overwrite it."
+  },
+  {
+    "id": "q02-017",
+    "question": "What does the tee command do when used as: cat large_file | tee >(gzip > archive.gz) | awk '{count++} END{print count}'",
+    "options": [
+      "It reads large_file twice: once for gzip and once for awk",
+      "It reads large_file once, writing every byte simultaneously to the process substitution (gzip) and to awk via stdout",
+      "It buffers all of large_file in memory before sending to either consumer",
+      "It runs gzip and awk sequentially, not simultaneously"
+    ],
+    "correct": "It reads large_file once, writing every byte simultaneously to the process substitution (gzip) and to awk via stdout",
+    "explanation": "tee reads its stdin once and writes every byte to stdout AND to each named file (or process substitution fd). The process substitution >(gzip > archive.gz) creates a FIFO-backed fd that tee writes to, which gzip reads from. awk reads tee's stdout. Both consumers run concurrently — tee is the single reader of the expensive source. This is the standard 'T-junction' pattern for processing large files through multiple pipelines without reading the source twice. Backpressure is preserved: tee blocks if either consumer is slower than the source."
+  },
+  {
+    "id": "q02-018",
+    "question": "Assignment 2 asks you to compare serial vs parallel ERROR counting across 100 log files. You observe that parallel -j8 is only 3× faster than serial, not 8×. Which strace output would most clearly explain whether the bottleneck is I/O or CPU?",
+    "options": [
+      "strace -c to count total syscalls per process",
+      "strace -e nanosleep to see if workers are sleeping",
+      "iostat -x 1 during parallel execution to observe disk utilization (%util) and await time",
+      "top to see CPU utilization per core"
+    ],
+    "correct": "iostat -x 1 during parallel execution to observe disk utilization (%util) and await time",
+    "explanation": "iostat -x 1 reports per-device I/O statistics every second, including %util (percentage of time the device is busy) and await (average I/O wait time in milliseconds). If %util approaches 100% and await is high during parallel execution, the bottleneck is disk throughput — adding more CPU cores does not help. If %util is low but CPU shows 100% per core, the bottleneck is CPU. This empirical measurement from the actual hardware is more accurate than theoretical models. top shows CPU but not I/O; strace -c shows syscall counts but not the underlying storage latency."
+  },
+  {
+    "id": "q02-019",
+    "question": "True or False: stdbuf -oL sets stdout to line-buffered mode, which is useful for piping grep output into a real-time log monitor.",
+    "options": [
+      "True — stdbuf -oL flushes stdout after every newline, enabling real-time output in a pipe",
+      "False — stdbuf cannot change buffering for programs that use their own internal buffering",
+      "True — but only when stdout is connected to a terminal",
+      "False — -oL sets output to fully buffered, not line-buffered"
+    ],
+    "correct": "True — stdbuf -oL flushes stdout after every newline, enabling real-time output in a pipe",
+    "explanation": "Programs using stdio (most Unix tools) switch stdout to fully-buffered mode when stdout is not a terminal, using an 8 KB buffer. This means grep, awk, and sed hold output in a buffer until it fills before writing to the pipe — introducing latency in real-time monitoring scenarios. stdbuf -oL (or --output=L) forces line-buffering: the buffer is flushed after every newline. Example: tail -f /var/log/syslog | stdbuf -oL grep 'ERROR' | while read line; do alert \"$line\"; done. The caveat: stdbuf works by preloading a library (libstdbuf.so) via LD_PRELOAD; programs that call setvbuf() themselves or use write() directly are unaffected."
+  },
+  {
+    "id": "q02-020",
+    "question": "When should you prefer a Unix pipeline over Apache Spark for data processing?",
+    "options": [
+      "Always — Unix pipelines are faster for any dataset size",
+      "When the data fits on one machine, the transform is linear (no cross-partition joins), and startup time matters more than distributed fault tolerance",
+      "When the data exceeds 1 TB and must be processed across a cluster",
+      "Only when the data is stored as plain text files"
+    ],
+    "correct": "When the data fits on one machine, the transform is linear (no cross-partition joins), and startup time matters more than distributed fault tolerance",
+    "explanation": "Unix pipelines excel when: (1) Data fits on one machine (< ~500 GB with sufficient RAM/SSD); (2) The operation is a linear chain of transforms — filter, map, aggregate by a single key — with no need for cross-partition joins or shuffles; (3) Startup latency matters — a pipeline starts in milliseconds vs Spark's 30+ second JVM startup + cluster negotiation; (4) The tool already exists (grep, awk, sort) without needing to write and test a Spark job. Spark is warranted for: petabyte scale, joins across large tables, fault-tolerant long-running streaming, or when the same pipeline will run thousands of times per day where optimization ROI justifies the complexity."
+  }
+]

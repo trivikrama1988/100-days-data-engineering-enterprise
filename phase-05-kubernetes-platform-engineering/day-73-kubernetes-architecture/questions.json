@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "question": "Sample Question",
+        "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+        ],
+        "correct": "A",
+        "explanation": "Sample"
+    }
+]

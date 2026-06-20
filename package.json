@@ -1,0 +1,12 @@
+{
+    "name": "100-days-enterprise-platform",
+    "version": "1.0.0",
+    "description": "Static site generation for Data Engineering Curriculum",
+    "scripts": {
+        "build": "node web/scripts/build.js"
+    },
+    "dependencies": {
+        "front-matter": "^4.0.2",
+        "markdown-it": "^14.2.0"
+    }
+}

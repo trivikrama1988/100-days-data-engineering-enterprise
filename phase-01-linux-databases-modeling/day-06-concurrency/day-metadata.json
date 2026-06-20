@@ -1,0 +1,30 @@
+{
+    "title": "Concurrency Models & Isolation – MVCC vs Locking",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "mvcc",
+        "locking",
+        "isolation",
+        "deadlock",
+        "postgresql",
+        "innodb"
+    ],
+    "prerequisites": [
+        "day-04-storage-engines",
+        "day-05-transaction-logs",
+        "basic-transactions"
+    ],
+    "learning_objectives": [
+        "Explain MVCC tuple visibility using xmin/xmax and snapshots",
+        "Compare isolation levels (Read Committed, Repeatable Read, Serializable) across PostgreSQL and InnoDB",
+        "Detect and resolve deadlocks using lock monitoring queries",
+        "Demonstrate write skew and prevent it with SERIALIZABLE",
+        "Monitor idle‑in‑transaction processes that cause bloat",
+        "Use explicit locking (SELECT FOR UPDATE) to avoid anomalies",
+        "Interpret gap locks in InnoDB REPEATABLE READ",
+        "Recover from deadlock by implementing retry logic"
+    ],
+    "last_updated": "2026-05-31T10:00:00Z"
+}

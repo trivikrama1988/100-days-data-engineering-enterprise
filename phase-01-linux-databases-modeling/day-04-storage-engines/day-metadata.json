@@ -1,0 +1,29 @@
+{
+    "title": "RDBMS Storage Engine Architecture – Heap vs Clustered",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "storage-engine",
+        "heap",
+        "clustered-index",
+        "innodb",
+        "postgresql"
+    ],
+    "prerequisites": [
+        "day-01-linux",
+        "day-03-storage",
+        "basic-sql"
+    ],
+    "learning_objectives": [
+        "Differentiate heap-organised from clustered index-organised tables",
+        "Explain how secondary indexes store row references in PostgreSQL (ctid) vs InnoDB (primary key)",
+        "Describe PostgreSQL HOT (Heap‑Only Tuple) and its effect on write amplification",
+        "Identify table bloat using pg_stat_user_tables or information_schema",
+        "Choose the right storage engine based on primary key access pattern (sequential vs random)",
+        "Estimate index bloat from random primary keys in InnoDB",
+        "Use fillfactor to reduce page splits in B‑Tree indexes",
+        "Monitor index‑only scan efficiency via visibility map"
+    ],
+    "last_updated": "2026-05-31T10:00:00Z"
+}

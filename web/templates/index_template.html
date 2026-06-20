@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Days of Data Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=15">
+    <script src="js/telemetry.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <span style="font-weight:600">Data Engineering Curriculum</span>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div id="theme-switcher-container"></div>
+            <div id="user-profile-badge" class="user-badge"></div>
+        </div>
+    </nav>
+
+    <div class="layout-container dashboard-layout">
+        <header class="text-center" style="margin-bottom: 3rem;">
+            <div class="metadata-badge">v2026.1</div>
+            <h1>100 Days of Data Engineering</h1>
+            <p class="dashboard-subtitle" style="color: var(--text-soft); text-align: center;">Distributed systems · Cloud infrastructure · Data physics</p>
+        </header>
+
+        <main id="curriculum-grid"></main>
+
+        <section class="capstone-section">
+            <h2>Final Capstone</h2>
+            <p>Submit your GitHub repo for AI architecture review.</p>
+            <form id="capstone-form" class="capstone-form">
+                <input type="url" id="repo-url" placeholder="https://github.com/your-username/repo" class="repo-input" required>
+                <button type="submit" class="submit-btn" id="ai-review-btn">Review Repository</button>
+            </form>
+            <div id="ai-output-console" class="ai-console hidden">
+                <div class="console-header">AI Analysis</div>
+                <div id="ai-status" class="status-loading">Analyzing...</div>
+                <div id="ai-results" class="results-grid hidden">
+                    <div class="score-card"><div class="score-label">Architecture</div><div class="score-value" id="score-arch">--</div></div>
+                    <div class="score-card"><div class="score-label">Code Quality</div><div class="score-value" id="score-code">--</div></div>
+                    <div class="feedback-box" id="ai-feedback"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script id="curriculum-data" type="application/json">{{ curriculum_json }}</script>
+    <script src="js/dashboard.js?v=15" defer></script>
+</body>
+</html>

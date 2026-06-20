@@ -1,0 +1,142 @@
+[
+    {
+        "id": "rep_01",
+        "question": "What is physical (streaming) replication in PostgreSQL?",
+        "options": ["Shipping and applying WAL records byte‑for‑byte", "Replicating SQL statements", "Replicating only schema changes", "Replicating table snapshots"],
+        "correct": "Shipping and applying WAL records byte‑for‑byte",
+        "explanation": "Physical replication sends the exact WAL stream from primary to standby, which the standby replays in recovery mode, resulting in a byte‑identical copy."
+    },
+    {
+        "id": "rep_02",
+        "question": "What is a replication slot used for?",
+        "options": ["Preventing primary from discarding WAL needed by a replica", "Storing replication credentials", "Limiting the number of replicas", "Encrypting replication traffic"],
+        "correct": "Preventing primary from discarding WAL needed by a replica",
+        "explanation": "A replication slot keeps track of how much WAL a replica has consumed. If the replica is offline, the slot prevents WAL removal, avoiding replica out‑of‑sync errors."
+    },
+    {
+        "id": "rep_03",
+        "question": "What does `replay_lag` in `pg_stat_replication` represent?",
+        "options": ["Time difference between primary commit and standby apply", "Network round‑trip time", "Time to transfer WAL", "Time to finish checkpoint"],
+        "correct": "Time difference between primary commit and standby apply",
+        "explanation": "replay_lag is the interval between the commit time on the primary and the time the standby applies that transaction, indicating the delay."
+    },
+    {
+        "id": "rep_04",
+        "question": "Which command promotes a standby to primary in PostgreSQL?",
+        "options": ["SELECT pg_promote()", "SELECT pg_ctl promote", "SELECT pg_wal_replay_resume()", "SELECT pg_is_in_recovery()"],
+        "correct": "SELECT pg_promote()",
+        "explanation": "pg_promote() instructs the standby to exit recovery mode and become writable, transitioning to primary role."
+    },
+    {
+        "id": "rep_05",
+        "question": "What is the main advantage of logical replication over physical?",
+        "options": ["Replicate across different major versions and filter tables", "Lower latency", "Requires less bandwidth", "Automatic failover"],
+        "correct": "Replicate across different major versions and filter tables",
+        "explanation": "Logical replication sends row‑level changes, allowing cross‑version replication and selective replication of tables (publish/subscribe)."
+    },
+    {
+        "id": "rep_06",
+        "question": "What causes a replication slot to accumulate WAL indefinitely?",
+        "options": ["The replica is offline or the slot is not consumed", "The primary is overloaded", "The WAL is corrupted", "The checkpoint timeout is too low"],
+        "correct": "The replica is offline or the slot is not consumed",
+        "explanation": "If the replica does not connect and consume WAL, the slot's `restart_lsn` stays behind, preventing WAL recycling, eventually filling the disk."
+    },
+    {
+        "id": "rep_07",
+        "question": "How can you see replication lag in MySQL?",
+        "options": ["SHOW SLAVE STATUS", "SHOW MASTER STATUS", "SELECT * FROM pg_stat_replication", "SHOW REPLICA LAG"],
+        "correct": "SHOW SLAVE STATUS",
+        "explanation": "The `Seconds_Behind_Master` field in `SHOW SLAVE STATUS` indicates how far the replica is behind the primary."
+    },
+    {
+        "id": "rep_08",
+        "question": "What is split‑brain in database replication?",
+        "options": ["Two nodes both acting as primary, leading to data divergence", "A network partition that isolates a replica", "A deadlock between replicas", "A corrupted WAL file"],
+        "correct": "Two nodes both acting as primary, leading to data divergence",
+        "explanation": "Split‑brain occurs when a network partition causes each side to believe it is the primary, and both accept writes, causing divergent data."
+    },
+    {
+        "id": "rep_09",
+        "question": "Which parameter in PostgreSQL enables synchronous replication?",
+        "options": ["synchronous_commit = on", "synchronous_standby_names = '*'", "wal_level = replica", "All of the above"],
+        "correct": "All of the above",
+        "explanation": "synchronous_commit must be set to 'on' (or higher), and synchronous_standby_names must list at least one standby to wait for."
+    },
+    {
+        "id": "rep_10",
+        "question": "What happens if you set `synchronous_commit = remote_apply`?",
+        "options": ["Primary waits until the standby has applied the WAL", "Primary waits only for write to standby OS cache", "Primary does not wait", "Standby becomes primary"],
+        "correct": "Primary waits until the standby has applied the WAL",
+        "explanation": "remote_apply ensures the change is visible on the standby before the primary commits, providing the strongest consistency."
+    },
+    {
+        "id": "rep_11",
+        "question": "What is the default maximum WAL size before a checkpoint in PostgreSQL?",
+        "options": ["max_wal_size (default 1GB)", "wal_keep_segments (default 0)", "checkpoint_segments (obsolete)", "wal_buffers (default 16MB)"],
+        "correct": "max_wal_size (default 1GB)",
+        "explanation": "PostgreSQL tries to keep WAL size under max_wal_size. When it exceeds, a checkpoint is triggered to recycle old segments."
+    },
+    {
+        "id": "rep_12",
+        "question": "How can you safely drop a replication slot that is no longer needed?",
+        "options": ["SELECT pg_drop_replication_slot('slot_name')", "DELETE FROM pg_replication_slots", "RESTART the primary", "DROP SUBSCRIPTION"],
+        "correct": "SELECT pg_drop_replication_slot('slot_name')",
+        "explanation": "The function removes the slot. It should only be called when the slot is inactive and the replica will never come back, otherwise the replica will be unable to catch up."
+    },
+    {
+        "id": "rep_13",
+        "question": "What does `wal_sender_timeout` control?",
+        "options": ["Maximum time a WAL sender waits for ack before disconnecting", "Time between WAL flushes", "Checkpoint frequency", "Replication slot retention"],
+        "correct": "Maximum time a WAL sender waits for ack before disconnecting",
+        "explanation": "If the standby does not acknowledge receipt of WAL within wal_sender_timeout (default 60s), the connection is terminated."
+    },
+    {
+        "id": "rep_14",
+        "question": "What is the purpose of a publication in PostgreSQL logical replication?",
+        "options": ["Defines which tables are replicated from the primary", "Encrypts replication traffic", "Sets the replication lag threshold", "Creates a replication slot"],
+        "correct": "Defines which tables are replicated from the primary",
+        "explanation": "A publication is a set of tables whose changes will be sent to subscribers. Subscriptions connect to a publication."
+    },
+    {
+        "id": "rep_15",
+        "question": "In MySQL, what is the difference between `STATEMENT` and `ROW` binary log formats?",
+        "options": ["STATEMENT logs SQL, ROW logs actual row changes", "STATEMENT is row‑based, ROW is statement‑based", "There is no difference", "STATEMENT works only for DDL"],
+        "correct": "STATEMENT logs SQL, ROW logs actual row changes",
+        "explanation": "Statement‑based replication can be less deterministic; row‑based replication is safer and works with all isolation levels, though it produces more log data."
+    },
+    {
+        "id": "rep_16",
+        "question": "What is a common cause of increasing replication lag on the replica side?",
+        "options": ["Long‑running queries on the replica blocking apply", "Network latency", "Primary overload", "All of the above"],
+        "correct": "All of the above",
+        "explanation": "Any of these can slow down the replica's ability to apply changes: heavy read load, slow network, or primary write burst."
+    },
+    {
+        "id": "rep_17",
+        "question": "Which tool can automatically promote a standby and manage failover in PostgreSQL?",
+        "options": ["Patroni", "pg_auto_failover", "Repmgr", "All of the above"],
+        "correct": "All of the above",
+        "explanation": "Patroni, pg_auto_failover, and repmgr are popular HA frameworks that handle health checks, leader election, and promotion."
+    },
+    {
+        "id": "rep_18",
+        "question": "What does `pg_stat_replication` show?",
+        "options": ["Information about WAL senders and replication lag", "Replication slots", "Logical replication subscriptions", "All replication connections"],
+        "correct": "Information about WAL senders and replication lag",
+        "explanation": "Each row represents one replication connection, showing application name, state, sync status, and lag (write, flush, replay)."
+    },
+    {
+        "id": "rep_19",
+        "question": "Why is logical replication preferred for major version upgrades?",
+        "options": ["It works between different PostgreSQL versions", "It is faster than pg_upgrade", "It requires no downtime", "It does not use WAL"],
+        "correct": "It works between different PostgreSQL versions",
+        "explanation": "Logical replication does not rely on physical WAL format, so you can replicate from 15 to 16, upgrade with minimal downtime."
+    },
+    {
+        "id": "rep_20",
+        "question": "What is the risk of using `synchronous_commit = off`?",
+        "options": ["Potential data loss on primary crash", "Increased replication lag", "Checkpoint failures", "WAL corruption"],
+        "correct": "Potential data loss on primary crash",
+        "explanation": "If the primary crashes before WAL is flushed, committed transactions may be lost. Use only when some data loss is acceptable (e.g., logging)."
+    }
+]

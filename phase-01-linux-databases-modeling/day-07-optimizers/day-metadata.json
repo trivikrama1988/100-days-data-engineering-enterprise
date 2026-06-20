@@ -1,0 +1,29 @@
+{
+    "title": "Optimizer Behavior & Cost Models",
+    "phase": "phase-01-linux-databases-modeling",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "cbo",
+        "query-optimizer",
+        "statistics",
+        "postgresql",
+        "oracle"
+    ],
+    "prerequisites": [
+        "day-04-storage-engines",
+        "day-06-concurrency",
+        "index-basics"
+    ],
+    "learning_objectives": [
+        "Interpret EXPLAIN (ANALYZE, BUFFERS) output",
+        "Distinguish between nested loop, hash join, and merge join costs",
+        "Tune random_page_cost for SSD vs HDD",
+        "Increase statistics target for skewed columns",
+        "Diagnose cardinality misestimates using pg_stats",
+        "Force join strategies using session settings",
+        "Use pg_hint_plan to lock query plans",
+        "Monitor query plan regressions with pg_stat_statements"
+    ],
+    "last_updated": "2026-05-31T10:00:00Z"
+}

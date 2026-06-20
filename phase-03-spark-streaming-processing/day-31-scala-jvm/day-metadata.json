@@ -1,0 +1,10 @@
+{
+    "title": "day-31-scala-jvm",
+    "phase": "phase-03-spark-streaming-processing",
+    "difficulty": "advanced",
+    "estimated_hours": 8,
+    "tags": [
+        "scala",
+        "jvm"
+    ]
+}

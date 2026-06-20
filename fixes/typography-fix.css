@@ -1,0 +1,312 @@
+/* ==========================================================================
+   PATCH 1 — Typography & Visual Hierarchy Fix
+   Problem: hljs base16/default.min.css sets color on the <body> element,
+   bleeding washed-out grays into all markdown content. The fix uses a
+   higher-specificity scope (.content-body) and a dedicated reset layer
+   so every token maps to a design-system variable, not a browser default.
+   ========================================================================== */
+
+/* ── 1. Scoped content reset ─────────────────────────────────────────────── */
+/* All tab-content panels share this reset. This beats the hljs body reset
+   because it is a class selector (0,1,0) applied to every panel div.       */
+.content-body,
+.tab-content {
+  /* Force design-system color — never a browser or hljs default */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-base);          /* 16px */
+  line-height: var(--line-height-relaxed);   /* 1.6  */
+  /* Prevent hljs's background bleed on the panel itself */
+  background: transparent;
+}
+
+/* ── 2. Heading scale — explicit rem values, never em chains ─────────────── */
+/* Each level matches the design-token scale defined in styles.css.
+   The `!important` here is surgical: it only targets the heading elements
+   inside .content-body, which is the exact scope that hljs corrupts.       */
+.content-body h1,
+.tab-content h1 {
+  font-size: 2.25rem !important;   /* 36px — slightly below hero, still bold */
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.content-body h2,
+.tab-content h2 {
+  font-size: 1.5rem !important;    /* 24px */
+  font-weight: 650 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  clear: both;
+}
+
+.content-body h3,
+.tab-content h3 {
+  font-size: 1.2rem !important;    /* ~19px */
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  /* No border — third level is structural, not sectional */
+}
+
+.content-body h4,
+.tab-content h4 {
+  font-size: 1.05rem !important;   /* 17px */
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.4;
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.content-body h5,
+.tab-content h5 {
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.content-body h6,
+.tab-content h6 {
+  font-size: 0.875rem !important;  /* 14px */
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── 3. Body copy ────────────────────────────────────────────────────────── */
+.content-body p,
+.tab-content p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary) !important;
+  margin-bottom: 1rem;
+  max-width: 72ch;   /* Optimal reading measure */
+}
+
+/* Ensure strong/em don't pick up hljs colours */
+.content-body strong,
+.content-body b,
+.tab-content strong,
+.tab-content b {
+  font-weight: 650;
+  color: var(--text-primary) !important;
+}
+
+.content-body em,
+.tab-content em {
+  color: var(--text-primary) !important;
+  font-style: italic;
+}
+
+/* ── 4. Lists — proper indentation, consistent rhythm ────────────────────── */
+.content-body ul,
+.content-body ol,
+.tab-content ul,
+.tab-content ol {
+  margin: 0.625rem 0 1rem 0;
+  padding-left: 1.5rem;
+  color: var(--text-primary) !important;
+}
+
+.content-body li,
+.tab-content li {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.3rem;
+}
+
+/* Nested lists */
+.content-body li > ul,
+.content-body li > ol,
+.tab-content li > ul,
+.tab-content li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── 5. Inline code — must not inherit hljs .hljs background ─────────────── */
+.content-body code:not(pre code),
+.tab-content code:not(pre code) {
+  font-family: var(--font-mono) !important;
+  font-size: 0.875em;
+  background: var(--bg-tertiary) !important;
+  color: var(--color-accent) !important;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  /* Prevent hljs rules from reaching inside */
+  white-space: nowrap;
+}
+
+/* ── 6. Block code / pre ─────────────────────────────────────────────────── */
+.content-body pre,
+.tab-content pre {
+  background: var(--syntax-bg) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  /* The key: reset color here so hljs tokens layer on top cleanly */
+  color: var(--syntax-text);
+}
+
+.content-body pre code,
+.tab-content pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  white-space: pre;
+}
+
+/* ── 7. Links ────────────────────────────────────────────────────────────── */
+.content-body a,
+.tab-content a {
+  color: var(--color-primary) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.content-body a:hover,
+.tab-content a:hover {
+  border-bottom-color: var(--color-primary);
+}
+
+/* ── 8. Blockquote ───────────────────────────────────────────────────────── */
+.content-body blockquote,
+.tab-content blockquote {
+  border-left: 3px solid var(--color-primary);
+  background: var(--bg-secondary);
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary) !important;
+  font-style: italic;
+}
+
+.content-body blockquote p,
+.tab-content blockquote p {
+  color: var(--text-secondary) !important;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+/* ── 9. Tables ───────────────────────────────────────────────────────────── */
+.content-body table,
+.tab-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  display: table;   /* Override the old `display: block` that broke border-radius */
+}
+
+.content-body th,
+.tab-content th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 2px solid var(--border-subtle);
+  text-align: left;
+}
+
+.content-body td,
+.tab-content td {
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary) !important;
+  vertical-align: top;
+}
+
+.content-body tr:last-child td,
+.tab-content tr:last-child td {
+  border-bottom: none;
+}
+
+.content-body tr:nth-child(even) td,
+.tab-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--bg-secondary) 60%, transparent);
+}
+
+/* ── 10. Horizontal rule ─────────────────────────────────────────────────── */
+.content-body hr,
+.tab-content hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2rem 0;
+}
+
+/* ── 11. Dark-mode text inversion guard ──────────────────────────────────── */
+/* hljs sets `color: inherit` on many tokens in dark mode, which can collide
+   with our light-mode token values. This block ensures --text-primary is
+   always the correct dark-theme value when [data-theme="dark"] is set.     */
+[data-theme="dark"] .content-body,
+[data-theme="dark"] .tab-content,
+[data-theme="amoled"] .content-body,
+[data-theme="amoled"] .tab-content,
+[data-theme="high-contrast"] .content-body,
+[data-theme="high-contrast"] .tab-content {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .content-body h1,
+[data-theme="dark"] .content-body h2,
+[data-theme="dark"] .content-body h3,
+[data-theme="dark"] .content-body h4,
+[data-theme="dark"] .content-body h5,
+[data-theme="dark"] .content-body h6,
+[data-theme="dark"] .tab-content h1,
+[data-theme="dark"] .tab-content h2,
+[data-theme="dark"] .tab-content h3,
+[data-theme="dark"] .tab-content h4,
+[data-theme="dark"] .tab-content h5,
+[data-theme="dark"] .tab-content h6,
+[data-theme="amoled"] .content-body h1,
+[data-theme="amoled"] .content-body h2,
+[data-theme="amoled"] .content-body h3,
+[data-theme="amoled"] .tab-content h1,
+[data-theme="amoled"] .tab-content h2,
+[data-theme="amoled"] .tab-content h3,
+[data-theme="high-contrast"] .content-body h1,
+[data-theme="high-contrast"] .content-body h2,
+[data-theme="high-contrast"] .content-body h3,
+[data-theme="high-contrast"] .tab-content h1,
+[data-theme="high-contrast"] .tab-content h2,
+[data-theme="high-contrast"] .tab-content h3 {
+  color: var(--text-primary) !important;
+}
