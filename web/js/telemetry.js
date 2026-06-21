@@ -111,7 +111,11 @@ const Telemetry = {
   }
 };
 
-// Initialize only in browser environment
+// Initialize only in browser environment, after DOM is ready so updateUserUI finds its element
 if (typeof window !== 'undefined') {
-  Telemetry.init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => Telemetry.init());
+  } else {
+    Telemetry.init();
+  }
 }

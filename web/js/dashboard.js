@@ -74,82 +74,26 @@ document.addEventListener('DOMContentLoaded', () => {
     gridContainer.innerHTML = '<div class="error-placeholder">Failed to load curriculum.</div>';
   }
 
-  // ── Capstone AI Review (real Anthropic API) ──────────────────────────────
+  // ── Capstone AI Review ───────────────────────────────────────────────────
+  // Requires a backend proxy to inject the API key — direct browser calls to
+  // the Anthropic API are blocked by CORS and would expose credentials.
   const form = document.getElementById('capstone-form');
   if (!form) return;
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const repoUrl = document.getElementById('repo-url').value.trim();
     if (!repoUrl) return alert('Enter a repository URL');
 
-    const btn        = document.getElementById('ai-review-btn');
     const consoleDiv = document.getElementById('ai-output-console');
     const statusDiv  = document.getElementById('ai-status');
-    const resultsDiv = document.getElementById('ai-results');
 
-    // Show console, hide results
     consoleDiv.classList.remove('hidden');
-    resultsDiv.classList.add('hidden');
     statusDiv.classList.remove('hidden');
-    statusDiv.textContent = 'Analyzing repository structure…';
-    btn.disabled = true;
-    btn.textContent = 'Reviewing…';
+    statusDiv.textContent = 'AI review requires a backend service. Connect a server-side proxy to enable this feature.';
 
-    try {
-      const prompt = `You are a Principal Data Architect conducting a code review.
-
-The engineer has submitted their capstone project repository: ${repoUrl}
-
-Evaluate the project across these two dimensions and respond ONLY with valid JSON — no markdown, no preamble:
-
-{
-  "architecture_score": <integer 0-100>,
-  "code_quality_score": <integer 0-100>,
-  "feedback": "<2-3 sentence plain-text summary of strengths and one concrete improvement>"
-}
-
-Base your scores on reasonable expectations for a 100-day data engineering capstone covering distributed systems, cloud infrastructure, and AI platform engineering. If you cannot access the URL, provide a thoughtful estimate with a note in the feedback.`;
-
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
-          max_tokens: 300,
-          messages: [{ role: 'user', content: prompt }]
-        })
-      });
-
-      if (!response.ok) throw new Error(`API error: ${response.status}`);
-
-      const data = await response.json();
-      const rawText = data.content
-        .filter(b => b.type === 'text')
-        .map(b => b.text)
-        .join('');
-
-      // Strip any accidental markdown fences
-      const clean = rawText.replace(/```json|```/g, '').trim();
-      const result = JSON.parse(clean);
-
-      // Render results
-      statusDiv.classList.add('hidden');
-      resultsDiv.classList.remove('hidden');
-      document.getElementById('score-arch').textContent  = `${result.architecture_score}/100`;
-      document.getElementById('score-code').textContent  = `${result.code_quality_score}/100`;
-      document.getElementById('ai-feedback').textContent = result.feedback;
-
-      if (typeof Telemetry !== 'undefined') {
-        Telemetry.track('capstone_reviewed', { repo: repoUrl, arch: result.architecture_score });
-      }
-    } catch (err) {
-      console.error('Capstone review error:', err);
-      statusDiv.textContent = `Review failed: ${err.message}. Please try again.`;
-      statusDiv.style.color = 'var(--color-error)';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Initialize AI Review';
+    if (typeof Telemetry !== 'undefined') {
+      Telemetry.track('capstone_submitted', { repo: repoUrl });
     }
   });
 });

@@ -77,7 +77,6 @@
         {
             "phase": "phase-05-kubernetes-platform-engineering",
             "days": [
-                { "title": "day-71-docker", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["docker", "namespaces", "cgroups", "multi-stage-builds"] },
                 { "title": "day-61-fastapi-core", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["fastapi", "async-io", "pydantic", "uvicorn"] },
                 { "title": "day-62-async-queues", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["redis", "celery", "background-tasks", "queue"] },
                 { "title": "day-63-api-security", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["oauth2", "jwt", "rate-limiting", "secrets-management"] },
@@ -88,6 +87,7 @@
                 { "title": "day-68-spark-k8s", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["spark-operator", "airflow-on-k8s", "k8s-jobs"] },
                 { "title": "day-69-keda-autoscaling", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["hpa", "cluster-autoscaler", "keda", "event-driven-scaling"] },
                 { "title": "day-70-k8s-chaos", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["chaos-engineering", "pod-eviction", "network-partition", "autoscaling-thrashing"] },
+                { "title": "day-71-docker", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["docker", "namespaces", "cgroups", "multi-stage-builds"] },
                 { "title": "day-73-kubernetes-architecture", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["kubernetes", "control-plane", "pods", "architecture"] }
             ]
         },
