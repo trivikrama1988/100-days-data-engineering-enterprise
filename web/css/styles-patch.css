@@ -1,0 +1,8 @@
+/*
+ * styles-patch.css
+ *
+ * All patch rules (.cmd-block, .copy-btn, .assignment-card, .solution-wrapper,
+ * .notebook-cell, .cell-editor, .prose, etc.) are consolidated in styles.css.
+ * This file exists to satisfy the <link> reference in day_template.html and
+ * prevent a 404 that would appear in the browser's network tab.
+ */
