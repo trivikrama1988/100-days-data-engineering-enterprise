@@ -22,6 +22,45 @@ In MySQL's InnoDB, the primary key is always the clustered index — the B-tree 
 A **non-clustered index** is a separate B-tree structure whose leaf nodes hold the indexed column values plus a pointer (row locator) to the actual row. Multiple non-clustered indexes can exist per table.
 
 **When to choose:**
+```mermaid
+flowchart TD
+    %% Styling for better visual distinction
+    classDef indexNode fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+    classDef dataNode fill:#c8e6c9,stroke:#388e3c,stroke-width:2px,color:#000;
+    classDef lookup fill:none,stroke:#d32f2f,stroke-width:2px,stroke-dasharray: 5 5;
+
+    subgraph "Non-Clustered Index (Secondary Index on 'Name')"
+        direction TB
+        NC_Root["Root Node ('M')"]:::indexNode --> NC_Int1["Intermediate ('A'-'L')"]:::indexNode
+        NC_Root --> NC_Int2["Intermediate ('M'-'Z')"]:::indexNode
+        
+        NC_Int1 --> NC_Leaf1["Leaf: 'Alice' | PK: 10"]:::indexNode
+        NC_Int1 --> NC_Leaf2["Leaf: 'Bob' | PK: 25"]:::indexNode
+        NC_Int2 --> NC_Leaf3["Leaf: 'Charlie' | PK: 75"]:::indexNode
+    end
+
+    subgraph "Clustered Index (Primary Key on 'ID')"
+        direction TB
+        C_Root["Root Node (ID 50)"]:::indexNode --> C_Int1["Intermediate (ID 1-49)"]:::indexNode
+        C_Root --> C_Int2["Intermediate (ID 50-100)"]:::indexNode
+        
+        C_Int1 --> C_Leaf1[("Data Row\nID: 10 | Name: Alice | Age: 28")]:::dataNode
+        C_Int1 --> C_Leaf2[("Data Row\nID: 25 | Name: Bob | Age: 34")]:::dataNode
+        C_Int2 --> C_Leaf3[("Data Row\nID: 75 | Name: Charlie | Age: 42")]:::dataNode
+    end
+
+    %% Key Lookups (The penalty of a secondary index)
+    NC_Leaf1 -. "Key Lookup (Searches PK 10)" .-> C_Root
+    NC_Leaf2 -. "Key Lookup (Searches PK 25)" .-> C_Root
+    NC_Leaf3 -. "Key Lookup (Searches PK 75)" .-> C_Root
+
+```
+
+
+
+
+
+
 
 | Scenario | Recommendation |
 |----------|---------------|
@@ -29,6 +68,20 @@ A **non-clustered index** is a separate B-tree structure whose leaf nodes hold t
 | Columns frequently used in `WHERE`, `JOIN`, `ORDER BY` | Non-clustered |
 | Covering a specific query without a table lookup | Covering non-clustered index (include all referenced columns) |
 | Frequently updated columns | Avoid clustering — updates require physical row movement |
+
+
+| Feature | Clustered Index | Non-Clustered Index |
+| :--- | :--- | :--- |
+| **Storage** | Determines physical row order on disk. Leaf nodes *are* the data. | Separate structure. Leaf nodes contain indexed value + row locator (PK). |
+| **Limit per Table** | Exactly One (1) | Multiple (often up to 999) |
+| **Best Used For** | Range queries (`BETWEEN`), Sequential lookups. | Exact matches (`WHERE`), `JOIN`s, `ORDER BY`. |
+| **Update Penalty** | High (if the indexed value changes, the physical row must move). | Lower (updates only affect the index structure, not physical row order). |
+| **Lookup Speed** | Fastest (1 step). | Slower (2 steps: Index lookup + Key lookup to Clustered Index). |
+
+
+
+
+
 
 **Production insight:** In high-throughput OLTP systems, using a monotonically increasing surrogate key (e.g., `BIGINT IDENTITY`) as the clustered index avoids **page splits** and **index fragmentation**, which are silent performance killers in write-heavy workloads.
 
