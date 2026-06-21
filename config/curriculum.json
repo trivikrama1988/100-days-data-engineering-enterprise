@@ -25,13 +25,13 @@
         {
             "phase": "phase-02-distributed-systems-lakehouse",
             "days": [
-                { "title": "day-16-distributed-basics", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["distributed-systems", "cap-theorem", "network-bandwidth"] },
+                { "title": "day-16-distributed-systems", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["distributed-systems", "cap-theorem", "network-bandwidth"] },
                 { "title": "day-17-hdfs-mapreduce", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["hdfs", "mapreduce", "namenode", "shuffle"] },
                 { "title": "day-18-kafka-architecture", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["kafka", "broker", "partition", "consumer-group"] },
                 { "title": "day-19-kafka-reliability", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["kafka", "isr", "acks", "log-compaction"] },
                 { "title": "day-20-schema-registry", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["avro", "protobuf", "schema-registry", "compatibility"] },
                 { "title": "day-21-cdc-mechanics", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["cdc", "debezium", "wal", "outbox-pattern"] },
-                { "title": "day-22-object-storage", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["s3", "gcs", "prefix-partitioning", "eventual-consistency"] },
+                { "title": "day-22-kafka-fundamentals", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["kafka", "fundamentals", "producers", "consumers"] },
                 { "title": "day-23-lakehouse", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["data-lake", "data-warehouse", "lakehouse", "acid"] },
                 { "title": "day-24-iceberg-internals", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["iceberg", "metadata", "snapshot-isolation", "hidden-partitioning"] },
                 { "title": "day-25-lakehouse-maintenance", "phase": "phase-02-distributed-systems-lakehouse", "difficulty": "advanced", "estimated_hours": 8, "tags": ["small-files", "z-ordering", "bin-packing", "snapshot-expiration"] },
@@ -45,8 +45,8 @@
                 { "title": "day-28-rdds-dag", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["rdd", "lineage", "transformation", "action"] },
                 { "title": "day-29-catalyst-tungsten", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["catalyst", "tungsten", "whole-stage-codegen", "off-heap"] },
                 { "title": "day-30-spark-joins", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["sort-merge-join", "broadcast-hash-join", "shuffle-hash-join"] },
-                { "title": "day-31-skew-aqe", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["aqe", "data-skew", "salting", "dynamic-coalescing"] },
-                { "title": "day-32-jvm-tuning", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["jvm", "gc", "oom", "memory-tuning"] },
+                { "title": "day-31-scala-jvm", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["scala", "jvm", "spark", "basics"] },
+                { "title": "day-32-spark-architecture", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["spark", "architecture", "driver", "executor"] },
                 { "title": "day-33-structured-streaming", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["structured-streaming", "watermarks", "micro-batch", "continuous-processing"] },
                 { "title": "day-34-flink-core", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["flink", "event-time", "jobmanager", "taskmanager"] },
                 { "title": "day-35-flink-state", "phase": "phase-03-spark-streaming-processing", "difficulty": "advanced", "estimated_hours": 8, "tags": ["stateful-streaming", "checkpointing", "rocksdb", "chandy-lamport"] },
@@ -70,13 +70,14 @@
                 { "title": "day-48-gitops-data", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["cicd", "github-actions", "gitops", "monorepo"] },
                 { "title": "day-49-terraform", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["terraform", "state-management", "modules", "declarative-infrastructure"] },
                 { "title": "day-50-finops", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["finops", "cloud-billing", "network-egress", "cost-optimization"] },
-                { "title": "day-51-failure-labs-cloud", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["chaos-engineering", "warehouse-bottlenecks", "data-drift"] }
+                { "title": "day-51-aws-fundamentals", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["aws", "iam", "s3", "fundamentals"] },
+                { "title": "day-60-databricks", "phase": "phase-04-cloud-analytics-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["databricks", "delta-lake", "spark", "unity-catalog"] }
             ]
         },
         {
             "phase": "phase-05-kubernetes-platform-engineering",
             "days": [
-                { "title": "day-60-docker-internals", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["docker", "namespaces", "cgroups", "multi-stage-builds"] },
+                { "title": "day-71-docker", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["docker", "namespaces", "cgroups", "multi-stage-builds"] },
                 { "title": "day-61-fastapi-core", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["fastapi", "async-io", "pydantic", "uvicorn"] },
                 { "title": "day-62-async-queues", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["redis", "celery", "background-tasks", "queue"] },
                 { "title": "day-63-api-security", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["oauth2", "jwt", "rate-limiting", "secrets-management"] },
@@ -86,7 +87,8 @@
                 { "title": "day-67-helm-argocd", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["helm", "argocd", "gitops", "declarative-deployment"] },
                 { "title": "day-68-spark-k8s", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["spark-operator", "airflow-on-k8s", "k8s-jobs"] },
                 { "title": "day-69-keda-autoscaling", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["hpa", "cluster-autoscaler", "keda", "event-driven-scaling"] },
-                { "title": "day-70-k8s-chaos", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["chaos-engineering", "pod-eviction", "network-partition", "autoscaling-thrashing"] }
+                { "title": "day-70-k8s-chaos", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["chaos-engineering", "pod-eviction", "network-partition", "autoscaling-thrashing"] },
+                { "title": "day-73-kubernetes-architecture", "phase": "phase-05-kubernetes-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["kubernetes", "control-plane", "pods", "architecture"] }
             ]
         },
         {
@@ -97,14 +99,15 @@
                 { "title": "day-83-chunking-ingestion", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["semantic-chunking", "metadata", "embedding-pipeline"] },
                 { "title": "day-84-rag-orchestration", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["rag", "langchain", "llamaindex", "context-window"] },
                 { "title": "day-85-semantic-caching", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["semantic-caching", "embedding-cache", "redis", "llm-cost"] },
-                { "title": "day-86-gpu-physics", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["gpu", "cuda", "device-plugin", "memory-hierarchy"] },
+                { "title": "day-86-embeddings", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["embeddings", "vector-space", "neural-networks", "similarity"] },
                 { "title": "day-87-vllm-serving", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["vllm", "continuous-batching", "pagedattention", "kv-cache"] },
                 { "title": "day-88-streaming-ai", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["websockets", "sse", "token-streaming", "fastapi"] },
                 { "title": "day-89-ai-gateways", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["ai-gateway", "model-routing", "fallbacks", "tenant-isolation"] },
                 { "title": "day-90-ai-observability", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["ttft", "tokens-per-second", "llm-tracing", "opentelemetry"] },
                 { "title": "day-91-rag-guardrails", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["guardrails", "semantic-routing", "hallucination-mitigation"] },
                 { "title": "day-92-ai-failure-labs", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["chaos-engineering", "gpu-saturation", "token-generation-bottleneck"] },
-                { "title": "day-93-100-capstone", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["capstone", "end-to-end", "rag", "lakehouse", "kubernetes", "spark"] }
+                { "title": "day-93-100-capstone", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["capstone", "end-to-end", "rag", "lakehouse", "kubernetes", "spark"] },
+                { "title": "day-100-final-capstone", "phase": "phase-06-ai-platform-engineering", "difficulty": "advanced", "estimated_hours": 8, "tags": ["capstone", "final-project", "end-to-end"] }
             ]
         }
     ]
